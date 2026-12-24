@@ -10,3 +10,6 @@ patients
 consultations
 admission
 hospitalisation
+observations
+evolutions
+gabarit_observations

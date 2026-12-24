@@ -1,0 +1,62 @@
+{# templates/observations/create_template_json.html #}
+{% extends "base.html" %}
+{% block title %}{{ titre_page }} — CHUMEA{% endblock %}
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+  <div>
+    <h1 class="page-title">{{ titre_page }}</h1>
+    <p class="text-muted small mb-0">
+      Collez un template JSON complet pour créer un ou plusieurs objets d'un coup.
+    </p>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_retour }}">
+    <i class="bi bi-arrow-left"></i><span class="d-none d-sm-inline"> Retour</span>
+  </a>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white">
+    <h6 class="mb-0 fw-bold">
+      <i class="bi bi-code-square text-primary me-1"></i> Template JSON
+    </h6>
+  </div>
+  <div class="card-body">
+    <form method="post" novalidate>
+      {% csrf_token %}
+
+      <div class="row g-3 mb-3">
+        <div class="col-12 col-md-4">
+          <label class="form-label fw-bold small">Service (pour observation)</label>
+          <select name="service" class="form-select">
+            <option value="">—</option>
+            {% for s in services %}<option value="{{ s.pk }}">{{ s }}</option>{% endfor %}
+          </select>
+        </div>
+        <div class="col-12 col-md-4">
+          <label class="form-label fw-bold small">Patient (pour évolution)</label>
+          <select name="patient" class="form-select">
+            <option value="">—</option>
+            {% for p in patients %}<option value="{{ p.pk }}">{{ p }}</option>{% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-bold small">JSON</label>
+        <textarea name="json" class="form-control font-monospace" rows="20" required
+                  placeholder='{"type": "observation", "nom": "...", "appareils": [...]}'></textarea>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+          <i class="bi bi-check-lg"></i> Créer le template
+        </button>
+        <a href="{{ url_retour }}" class="btn btn-outline-secondary">Annuler</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+{% endblock %}
+

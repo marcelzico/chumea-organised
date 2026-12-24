@@ -1,0 +1,136 @@
+{# templates/observations/observation_detail.html #}
+{% extends "base.html" %}
+{% block title %}{{ titre_page }} — CHUMEA{% endblock %}
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+  <div>
+    <h1 class="page-title">{{ titre_page }}</h1>
+    <p class="text-muted small mb-0">
+      {{ patient.numero_patient }} — {{ patient.nom_complet }}
+    </p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_retour }}">
+      <i class="bi bi-arrow-left"></i><span class="d-none d-sm-inline"> Retour</span>
+    </a>
+    <a class="btn btn-outline-primary btn-sm" href="{% url url_update instance.pk %}">
+      <i class="bi bi-pencil"></i> Saisir
+    </a>
+  </div>
+</div>
+
+{# ---- Informations générales ---- #}
+<div class="card shadow-sm mb-3">
+  <div class="card-header bg-white">
+    <h6 class="mb-0 fw-bold">
+      <i class="bi bi-clipboard2-pulse text-primary me-1"></i> Informations
+    </h6>
+  </div>
+  <div class="card-body">
+    <dl class="row mb-0">
+      <dt class="col-5 col-sm-3">Template</dt>
+      <dd class="col-7 col-sm-9">{{ instance.template.nom|default:'—' }}</dd>
+
+      <dt class="col-5 col-sm-3">Date et heure</dt>
+      <dd class="col-7 col-sm-9">{{ instance.date_heure|date:"d/m/Y H:i" }}</dd>
+
+      <dt class="col-5 col-sm-3">Statut</dt>
+      <dd class="col-7 col-sm-9">
+        <span class="badge bg-secondary">{{ instance.get_statut_display }}</span>
+      </dd>
+
+      <dt class="col-5 col-sm-3">Admission</dt>
+      <dd class="col-7 col-sm-9">
+        {% if instance.admission %}{{ instance.admission }}{% else %}—{% endif %}
+      </dd>
+
+      <dt class="col-5 col-sm-3">Créé par</dt>
+      <dd class="col-7 col-sm-9">
+        {% if instance.cree_par %}{{ instance.cree_par }}{% else %}—{% endif %}
+      </dd>
+
+      {% if instance.conclusion %}
+        <dt class="col-5 col-sm-3">Conclusion</dt>
+        <dd class="col-7 col-sm-9">{{ instance.conclusion|linebreaksbr }}</dd>
+      {% endif %}
+    </dl>
+  </div>
+</div>
+
+{# ---- Contenu : appareils → temps → signes ---- #}
+<div class="card shadow-sm">
+  <div class="card-header bg-white">
+    <h6 class="mb-0 fw-bold">
+      <i class="bi bi-list-check text-primary me-1"></i> Contenu
+    </h6>
+  </div>
+  <div class="card-body">
+
+    {% for app in instance.appareils.all %}
+      <div class="mb-3">
+        <h6 class="fw-bold text-uppercase small text-muted border-bottom pb-1 mb-2">
+          <i class="bi bi-diagram-3 me-1"></i>
+          {{ app.appareil_template.get_appareil_display }}
+        </h6>
+
+        {% if app.observations %}
+          <div class="p-2 border rounded bg-light mb-2 small">
+            {{ app.observations|linebreaksbr }}
+          </div>
+        {% endif %}
+
+        {% for temps in app.temps.all %}
+          <div class="p-2 border rounded mb-2">
+            <div class="fw-semibold mb-1">
+              {{ temps.temps_template.get_nom_display }}
+            </div>
+
+            {% if temps.observations %}
+              <div class="small mb-2">{{ temps.observations|linebreaksbr }}</div>
+            {% endif %}
+
+            {# --- Signes à cocher --- #}
+            {% if temps.signes_cocher.all %}
+              <div class="mb-2">
+                <small class="text-muted fw-bold d-block mb-1">Signes à cocher</small>
+                <div class="d-flex flex-wrap gap-2">
+                  {% for sc in temps.signes_cocher.all %}
+                    {% include "observations/partials/_badge_present.html" with sc=sc %}
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+
+            {# --- Signes à compléter --- #}
+            {% if temps.signes_completer.all %}
+              <div>
+                <small class="text-muted fw-bold d-block mb-1">Signes à compléter</small>
+                <dl class="row mb-0 small">
+                  {% for scom in temps.signes_completer.all %}
+                    <dt class="col-6 col-md-4">{{ scom.signe_template.nom }}</dt>
+                    <dd class="col-6 col-md-8">{{ scom.valeur_affichee }}</dd>
+                  {% endfor %}
+                </dl>
+              </div>
+            {% endif %}
+
+            {% if not temps.observations and not temps.signes_cocher.all and not temps.signes_completer.all %}
+              <div class="small text-muted fst-italic">Aucune donnée saisie.</div>
+            {% endif %}
+          </div>
+        {% empty %}
+          <div class="small text-muted fst-italic">Aucun temps pour cet appareil.</div>
+        {% endfor %}
+      </div>
+    {% empty %}
+      <div class="text-center text-muted py-4">
+        <i class="bi bi-info-circle fs-3 d-block mb-2"></i>
+        Aucun appareil matérialisé pour cette observation.
+      </div>
+    {% endfor %}
+
+  </div>
+</div>
+
+{% endblock %}

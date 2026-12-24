@@ -1,0 +1,44 @@
+{# templates/observations/observation_delete_confirm.html #}
+{% extends "base.html" %}
+{% block title %}{{ titre_page }} — CHUMEA{% endblock %}
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+  <div>
+    <h1 class="page-title">{{ titre_page }}</h1>
+    <p class="text-muted small mb-0">
+      {{ patient.numero_patient }} — {{ patient.nom_complet }}
+    </p>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_retour }}">
+    <i class="bi bi-arrow-left"></i><span class="d-none d-sm-inline"> Retour</span>
+  </a>
+</div>
+
+<div class="card shadow-sm border-danger">
+  <div class="card-header bg-danger bg-opacity-10">
+    <h6 class="mb-0 fw-bold text-danger">
+      <i class="bi bi-exclamation-triangle me-1"></i> Confirmer la suppression
+    </h6>
+  </div>
+  <div class="card-body">
+    <p>
+      Tu es sur le point de supprimer définitivement l'observation initiale
+      <strong>{{ instance.template.nom|default:"(sans nom)" }}</strong>
+      du {{ instance.date_heure|date:"d/m/Y H:i" }}.
+    </p>
+    <p class="text-muted small mb-3">
+      Tous les appareils, temps et signes saisis seront également supprimés.
+      Cette action est irréversible.
+    </p>
+    <form method="post" class="d-flex gap-2">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">
+        <i class="bi bi-trash"></i> Supprimer définitivement
+      </button>
+      <a href="{{ url_retour }}" class="btn btn-outline-secondary">Annuler</a>
+    </form>
+  </div>
+</div>
+
+{% endblock %}

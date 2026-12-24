@@ -1,0 +1,141 @@
+{# templates/observations/evolution_temps_edit.html #}
+{% extends "base.html" %}
+{% block title %}{{ titre_page }} — CHUMEA{% endblock %}
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+  <div>
+    <h1 class="page-title">{{ titre_page }}</h1>
+    <p class="text-muted small mb-0">
+      {{ patient.numero_patient }} — {{ template.nom }} — {{ appareil.get_appareil_display }}
+    </p>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_retour }}">
+    <i class="bi bi-arrow-left"></i><span class="d-none d-sm-inline"> Retour</span>
+  </a>
+</div>
+
+<form method="post" novalidate>
+  {% csrf_token %}
+
+  {# ── Méta du temps ── #}
+  <div class="card shadow-sm mb-3">
+    <div class="card-header bg-white">
+      <h6 class="mb-0 fw-bold">
+        <i class="bi bi-list-check text-primary me-1"></i> Temps
+      </h6>
+    </div>
+    <div class="card-body">
+      {% for field in form %}
+        <div class="mb-3">
+          <label class="form-label fw-bold small">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <div class="text-danger small">{{ field.errors }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {# ── Signes à cocher (formset) ── #}
+  <div class="card shadow-sm mb-3">
+    <div class="card-header bg-white">
+      <h6 class="mb-0 fw-bold">
+        <i class="bi bi-check2-square text-primary me-1"></i> Signes à cocher
+      </h6>
+    </div>
+    <div class="card-body">
+      {{ cocher_fs.management_form }}
+      {% for f in cocher_fs %}
+        <div class="border rounded p-2 mb-2">
+          <div class="row g-2 align-items-end">
+            <div class="col-12 col-md-6">
+              <label class="form-label small mb-1">Nom</label>
+              {{ f.nom }}
+            </div>
+            <div class="col-12 col-md-2">
+              <label class="form-label small mb-1">Ordre</label>
+              {{ f.ordre }}
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label small mb-1">Description</label>
+              {{ f.description }}
+            </div>
+          </div>
+          {% if f.errors %}
+            <div class="text-danger small mt-1">{{ f.errors }}</div>
+          {% endif %}
+          <div class="form-check mt-1">
+            {{ f.DELETE }} <label class="form-check-label small text-danger">Supprimer</label>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  {# ── Signes à compléter (formset) ── #}
+  <div class="card shadow-sm mb-3">
+    <div class="card-header bg-white">
+      <h6 class="mb-0 fw-bold">
+        <i class="bi bi-input-cursor-text text-primary me-1"></i> Signes à compléter
+      </h6>
+    </div>
+    <div class="card-body">
+      {{ completer_fs.management_form }}
+      {% for f in completer_fs %}
+        <div class="border rounded p-2 mb-2">
+          <div class="row g-2 align-items-end">
+            <div class="col-12 col-md-4">
+              <label class="form-label small mb-1">Nom</label>
+              {{ f.nom }}
+            </div>
+            <div class="col-12 col-md-2">
+              <label class="form-label small mb-1">Type</label>
+              {{ f.type_valeur }}
+            </div>
+            <div class="col-12 col-md-2">
+              <label class="form-label small mb-1">Unité</label>
+              {{ f.unite }}
+            </div>
+            <div class="col-12 col-md-2">
+              <label class="form-label small mb-1">Min</label>
+              {{ f.valeur_min }}
+            </div>
+            <div class="col-12 col-md-2">
+              <label class="form-label small mb-1">Max</label>
+              {{ f.valeur_max }}
+            </div>
+            <div class="col-12 col-md-4">
+              <label class="form-label small mb-1">Options</label>
+              {{ f.options }}
+            </div>
+            <div class="col-12 col-md-2">
+              <label class="form-label small mb-1">Ordre</label>
+              {{ f.ordre }}
+            </div>
+            <div class="col-12 col-md-6">
+              <label class="form-label small mb-1">Description</label>
+              {{ f.description }}
+            </div>
+          </div>
+          {% if f.errors %}
+            <div class="text-danger small mt-1">{{ f.errors }}</div>
+          {% endif %}
+          <div class="form-check mt-1">
+            {{ f.DELETE }} <label class="form-check-label small text-danger">Supprimer</label>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">
+      <i class="bi bi-check-lg"></i> Enregistrer
+    </button>
+    <a href="{{ url_retour }}" class="btn btn-outline-secondary">Annuler</a>
+  </div>
+</form>
+
+{% endblock %}

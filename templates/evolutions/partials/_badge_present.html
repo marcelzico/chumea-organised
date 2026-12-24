@@ -1,0 +1,10 @@
+{# templates/observations/partials/_badge_present.html #}
+{% comment %} {# Badge coloré pour un signe à cocher.
+   Contexte : sc = ObservationSigneCocherInstance ou EvolutionSigneCocherInstance #} {% endcomment %}
+{% if sc.present == "present" or sc.present == "anormal" or sc.present == "augmente" or sc.present == "diminue" %}
+  <span class="badge bg-danger">{{ sc.signe_template.nom }} : {{ sc.get_present_display }}</span>
+{% elif sc.present == "absent" or sc.present == "normal" %}
+  <span class="badge bg-success">{{ sc.signe_template.nom }} : {{ sc.get_present_display }}</span>
+{% else %}
+  <span class="badge bg-secondary">{{ sc.signe_template.nom }} : {{ sc.get_present_display }}</span>
+{% endif %}

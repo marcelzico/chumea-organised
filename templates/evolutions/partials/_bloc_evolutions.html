@@ -1,0 +1,74 @@
+{# templates/observations/partials/_bloc_evolutions.html #}
+ {% comment %} Bloc M08 — Évolutions rattachées à une Hospitalisation (M10).
+   Contexte attendu :
+     - hospitalisation : l'Hospitalisation M10
+     - evolutions      : queryset d'EvolutionInstance (peut être vide)
+     - patient         : le Patient {% endcomment %}
+
+<div class="card shadow-sm mb-3">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <h6 class="mb-0 fw-bold">
+      <i class="bi bi-activity text-primary me-1"></i> Évolutions
+      <span class="badge bg-secondary ms-1">{{ evolutions|length }}</span>
+    </h6>
+    
+    <a href="{% url 'observations_web:patient_observations' patient.pk %}"
+      class="btn btn-sm btn-outline-secondary" title="Toutes les observations du patient">
+      <i class="bi bi-list"></i> Toutes
+    </a>
+    
+    {% if hospitalisation.evolution_templates.first %}
+      <a href="{% url 'observations_web:evolution_template_edit' hospitalisation.evolution_templates.first.pk %}"
+        class="btn btn-sm btn-outline-secondary">
+        <i class="bi bi-gear"></i> Template
+      </a>
+    {% endif %}
+
+    <a href="{% url 'observations_web:evolution_create' hospitalisation.pk %}"
+       class="btn btn-sm btn-primary">
+      <i class="bi bi-plus-lg"></i> Créer une évolution
+    </a>
+  </div>
+  <div class="card-body">
+
+    {% if evolutions %}
+      <div class="list-group list-group-flush">
+        {% for evo in evolutions %}
+          <div class="list-group-item px-0">
+            <div class="d-flex justify-content-between align-items-start gap-2">
+              <div>
+                <a href="{% url 'observations_web:evolution_detail' evo.pk %}"
+                   class="fw-semibold text-decoration-none">
+                  {{ evo.template.nom|default:"Évolution" }}
+                </a>
+                <div class="small text-muted">
+                  <i class="bi bi-calendar3 me-1"></i>{{ evo.date_heure|date:"d/m/Y H:i" }}
+                  <span class="badge bg-secondary ms-1">{{ evo.get_statut_display }}</span>
+                </div>
+              </div>
+              <div class="d-flex gap-1">
+                <a href="{% url 'observations_web:evolution_saisie' evo.pk %}"
+                   class="btn btn-sm btn-outline-primary" title="Modifier">
+                  <i class="bi bi-pencil"></i>
+                </a>
+                <a href="{% url 'observations_web:evolution_delete' evo.pk %}"
+                   class="btn btn-sm btn-outline-danger" title="Supprimer">
+                  <i class="bi bi-trash"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="text-center text-muted py-4">
+        <i class="bi bi-info-circle fs-3 d-block mb-2"></i>
+        Aucune évolution enregistrée pour cette hospitalisation.
+        <div class="small mt-2">
+          Clique sur « Créer une évolution » pour démarrer.
+        </div>
+      </div>
+    {% endif %}
+
+  </div>
+</div>

@@ -1,0 +1,76 @@
+{# templates/observations/patient_observations.html #}
+{% extends "base.html" %}
+{% block title %}{{ titre_page }} — CHUMEA{% endblock %}
+{% block content %}
+
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+  <div>
+    <h1 class="page-title">{{ titre_page }}</h1>
+    <p class="text-muted small mb-0">
+      {{ patient.numero_patient }} — {{ patient.nom_complet }}
+    </p>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="{{ url_retour }}">
+    <i class="bi bi-arrow-left"></i><span class="d-none d-sm-inline"> Retour</span>
+  </a>
+</div>
+
+<div class="card shadow-sm mb-3">
+  <div class="card-header bg-white">
+    <h6 class="mb-0 fw-bold">
+      <i class="bi bi-clipboard2-pulse text-primary me-1"></i> Observations initiales
+      <span class="badge bg-secondary ms-1">{{ observations|length }}</span>
+    </h6>
+  </div>
+  <div class="card-body">
+    {% if observations %}
+      <ul class="list-unstyled mb-0">
+        {% for obs in observations %}
+          <li class="border-bottom py-2">
+            <a href="{% url 'observations_web:observation_detail' obs.pk %}" class="">
+              <strong>{{ obs.template.nom|default:"Observation" }}</strong>
+              <span class="text-muted small ms-2">
+                {{ obs.date_heure|date:"d/m/Y H:i" }}
+              </span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="text-center text-muted py-4">
+        <i class="bi bi-info-circle fs-3 d-block mb-2"></i>
+        Aucune observation initiale pour ce patient.
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white">
+    <h6 class="mb-0 fw-bold">
+      <i class="bi bi-activity text-primary me-1"></i> Évolutions
+      <span class="badge bg-secondary ms-1">{{ evolutions|length }}</span>
+    </h6>
+  </div>
+  <div class="card-body">
+    {% if evolutions %}
+      <ul class="list-unstyled mb-0">
+        {% for evo in evolutions %}
+          <li class="border-bottom py-2">
+            <strong>{{ evo.template.nom|default:"Évolution" }}</strong>
+            <span class="text-muted small ms-2">
+              {{ evo.date_heure|date:"d/m/Y H:i" }}
+            </span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="text-center text-muted py-4">
+        <i class="bi bi-info-circle fs-3 d-block mb-2"></i>
+        Aucune évolution pour ce patient.
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
