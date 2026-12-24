@@ -87,7 +87,7 @@ class SuiviPostHospitalisation(BaseModel):
         related_name='suivis_post_hospitalisation', verbose_name='Patient',
     )
     hospitalisation = models.ForeignKey(
-        'parcours.Hospitalisation', on_delete=models.SET_NULL,
+        'hospitalisation.Hospitalisation', on_delete=models.SET_NULL,
         null=True, blank=True,
         related_name='suivis_post_hospitalisation',
         verbose_name='Hospitalisation',

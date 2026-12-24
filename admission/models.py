@@ -16,6 +16,7 @@ from etablissements.models import Service
 
 from consultations.models import Visite
 from . import constants
+from etablissements.models import Unite
 
 
 # ╔════════════════════════════════════════════════════════════╗

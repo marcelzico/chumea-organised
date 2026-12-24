@@ -8,3 +8,5 @@ patients
 
 #  LES AUTRES APPS DE FONCTIONNALITES
 consultations
+admission
+hospitalisation

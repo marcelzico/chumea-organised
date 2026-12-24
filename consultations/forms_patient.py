@@ -5,7 +5,7 @@ from django import forms
 from django.core.exceptions import ValidationError
 
 from core.forms import BootstrapFormMixin
-from parcours.models import Hospitalisation
+from hospitalisation.models import Hospitalisation
 
 from .models import SuiviPostHospitalisation, Visite
 
