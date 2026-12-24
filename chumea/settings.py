@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     'utilisateur',
     'permissions',
     'patients',
+    'consultations',
     
 ]   
 

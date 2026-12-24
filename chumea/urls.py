@@ -31,8 +31,11 @@ urlpatterns = [
     path('api/permissions/', include('permissions.urls')),
     path('api/geographie/', include('geographie.urls')),
     path('api/patients/', include('patients.urls')),
+    path('consultations/', include('consultations.urls_web', namespace='consultations_web')),
 
-    # Administrator (CRUD) 
+
+
+    path('consutlations/', include('consultations.urls_patient', namespace='consultations_patient')),
     path('etablissements/', include('etablissements.urls_web')),
     path('utilisateurs/', include('utilisateur.urls_web', namespace='utilisateur_web')),
     path('geographie/', include('geographie.urls_web', namespace='geographie_web')),
