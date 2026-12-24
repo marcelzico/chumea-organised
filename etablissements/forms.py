@@ -124,6 +124,9 @@ FK_CONFIG = {
     'Action': {},
     'Unite': {},
     'Lit': {},
+    # 'Unite': {
+    #     'service_code': ('service', Service, 'code'),
+    # },
 }
 
 
@@ -139,6 +142,12 @@ COLONNES_IMPORT_EXPORT = {
         ('hopital__code', 'hopital_code'),
         ('code', 'code'),
         ('nom', 'nom'),
+        ('description', 'description'),
+    ],
+    'Unite': [
+        ('service__code', 'service_code'),
+        ('nom', 'nom'),
+        ('code', 'code'),
         ('description', 'description'),
     ],
     'Chambre': [
@@ -200,6 +209,8 @@ ORDRE_EXPORT = {
     'Action': None,
     'Unite': None,
     'Lit': None,
+    # 'Unite': ('service__nom', 'nom'),
+    
     
 }
 
@@ -271,4 +282,13 @@ class LitImportForm(BootstrapFormMixin, forms.ModelForm):
     class Meta:
         model = Lit
         fields = ['service', 'nom', 'statut']
+        
+class UniteImportForm(BootstrapFormMixin, forms.ModelForm):
+    class Meta:
+        model = Unite
+        fields = ['service', 'nom', 'code', 'description']
+
+
+
+
 

@@ -55,11 +55,22 @@ class ActionSerializer(serializers.ModelSerializer):
         read_only_fields = ('id', 'created_at', 'updated_at', 'is_deleted', 'deleted_at')
     
     
+# ╔════════════════════════════════════════════════════════════╗
+# ║  UNITE                                                     ║
+# ╚════════════════════════════════════════════════════════════╝
+
 class UniteSerializer(serializers.ModelSerializer):
+    service_nom = serializers.CharField(source='service.nom', read_only=True)
+    service_code = serializers.CharField(source='service.code', read_only=True)
+
     class Meta:
         model = Unite
-        fields = '__all__'
-        read_only_fields = ('id', 'created_at', 'updated_at', 'is_deleted', 'deleted_at')
+        fields = [
+            'id', 'service', 'service_nom', 'service_code',
+            'nom', 'code', 'description',
+            'created_at', 'updated_at',
+        ]
+        read_only_fields = ['id', 'created_at', 'updated_at']
     
 class LitSerializer(serializers.ModelSerializer):
     class Meta:

@@ -1,0 +1,56 @@
+"""
+Constantes du module M10 parcours — version remaniée.
+"""
+
+# ---------------------------------------------------------------------------
+# Épisode ATU
+# ---------------------------------------------------------------------------
+MODE_ARRIVEE_CHOICES = [
+    ('spontane', 'Spontané'),
+    ('ambulance', 'Ambulance'),
+    ('refere', 'Référé'),
+    ('transfert', 'Transfert'),
+    ('naissance', 'Naissance sur place'),
+]
+
+TRIAGE_CHOICES = [
+    ('rouge', 'Rouge — Urgence vitale'),
+    ('orange', 'Orange — Urgent'),
+    ('jaune', 'Jaune — Semi-urgent'),
+    ('vert', 'Vert — Non urgent'),
+    ('non_evalue', 'Non évalué'),
+]
+
+STATUT_EPISODE_CHOICES = [
+    ('en_cours', 'En cours'),
+    ('cloture', 'Clôturé'),
+    ('transfere', 'Transféré'),
+    ('sorti', 'Sorti'),
+]
+
+DECISION_CHOICES = [
+    ('retour_domicile', 'Retour à domicile'),
+    ('hospitalisation', 'Hospitalisation'),
+    ('transfert', 'Transfert'),
+    ('bloc', 'Bloc opératoire'),
+    ('consultation_externe', 'Consultation externe'),
+    ('deces', 'Décès'),
+    ('fuite', 'Fuite'),
+    ('autre', 'Autre'),
+]
+
+# ---------------------------------------------------------------------------
+# Admission
+# ---------------------------------------------------------------------------
+TYPE_ADMISSION_CHOICES = [
+    ('atu', 'ATU'),
+    ('hospitalisation', 'Hospitalisation'),   # utilisé par M08 — ne pas retirer
+    ('transfert', 'Transfert'),
+]
+
+STATUT_ADMISSION_CHOICES = [
+    ('brouillon', 'Brouillon'),
+    ('en_attente', 'En attente de validation'),
+    ('valide', 'Validé'),
+    ('annule', 'Annulé'),
+]
