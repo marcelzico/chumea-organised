@@ -53,7 +53,16 @@ INSTALLED_APPS = [
     'consultations',
     'admission', 
     'hospitalisation',
-    
+    'diagnostics',
+    'observations',
+    'evolutions',
+    'gabarit_observations',
+    'nutritions',
+    'vaccinations',
+    'antecedents',
+    'obstetrique',
+    'developpement',
+    'social',
     
 ]   
 

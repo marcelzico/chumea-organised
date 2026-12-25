@@ -38,7 +38,7 @@ class HospitalisationAdmin(BaseModelAdmin):
     )
     readonly_fields = ('date_heure_sortie',)
     date_hierarchy = 'date_heure_entree'
-    autocomplete_fields = ('patient', 'admission', 'service', 'unite', 'lit')
+    # autocomplete_fields = ('patient', 'admission', 'service', 'unite', 'lit')
     inlines = [MouvementPatientInline]
 
 

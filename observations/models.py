@@ -9,7 +9,7 @@ Trois blocs :
 Dépendances :
 - M01 referentiels.Service
 - M04 patients.Patient
-- M10 parcours.Admission / parcours.Hospitalisation (lazy string, M10 pas encore livré)
+- M10 admission.Admission / admission.Hospitalisation (lazy string, M10 pas encore livré)
 """
 from django.db import models
 
@@ -130,7 +130,7 @@ class ObservationInstance(AbstractInstance):
     # pour la même admission ; les évolutions ultérieures passent par
     # EvolutionInstance (FK vers Hospitalisation).
     admission = models.OneToOneField(
-        "parcours.Admission",
+        "admission.Admission",
         on_delete=models.CASCADE,
         related_name="observation_initiale",
         verbose_name="Admission",

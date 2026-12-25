@@ -48,7 +48,7 @@ class AdmissionAdmin(BaseModelAdmin):
     )
     readonly_fields = ('date_heure_validation', 'numero_admission')
     date_hierarchy = 'date_heure_admission'
-    autocomplete_fields = ('patient', 'episode_atu', 'service', 'unite')
+    # autocomplete_fields = ('patient', 'episode_atu', 'service', 'unite')
     fieldsets = (
         ("Identification", {
             'fields': ('numero_admission', 'patient', 'episode_atu',

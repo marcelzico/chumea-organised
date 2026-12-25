@@ -9,7 +9,7 @@ Trois blocs :
 Dépendances :
 - M01 referentiels.Service
 - M04 patients.Patient
-- M10 parcours.Admission / parcours.Hospitalisation (lazy string, M10 pas encore livré)
+- M10 hospitalisation.Admission / hospitalisation.Hospitalisation (lazy string, M10 pas encore livré)
 """
 from django.db import models
 
@@ -45,7 +45,7 @@ class EvolutionTemplate(AbstractTemplate):
         verbose_name="Patient",
     )
     hospitalisation = models.ForeignKey(
-        "parcours.Hospitalisation",
+        "hospitalisation.Hospitalisation",
         on_delete=models.CASCADE,
         related_name="evolution_templates",
         null=True, blank=True,
@@ -133,7 +133,7 @@ class EvolutionInstance(AbstractInstance):
         verbose_name="Template",
     )
     hospitalisation = models.ForeignKey(
-        "parcours.Hospitalisation",
+        "hospitalisation.Hospitalisation",
         on_delete=models.CASCADE,
         related_name="evolution_instances",
         verbose_name="Hospitalisation",

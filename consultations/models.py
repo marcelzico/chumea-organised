@@ -9,6 +9,7 @@ from django.utils import timezone
 from core.models import BaseModel
 
 from . import constants
+from observations.models import ObservationInstance
 
 
 # ╔════════════════════════════════════════════════════════════╗
@@ -101,7 +102,7 @@ class SuiviPostHospitalisation(BaseModel):
     )
     motif = models.TextField(blank=True, verbose_name='Motif')
     observation_medicale = models.ForeignKey(
-        'observations.ObservationInstance', on_delete=models.SET_NULL,
+        ObservationInstance, on_delete=models.SET_NULL,
         null=True, blank=True, related_name='suivis_post_hospitalisation',
         verbose_name='Observation médicale',
     )
