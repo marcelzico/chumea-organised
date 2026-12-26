@@ -63,6 +63,8 @@ INSTALLED_APPS = [
     'obstetrique',
     'developpement',
     'social',
+    'paracliniques',
+    'traitements',
     
 ]   
 

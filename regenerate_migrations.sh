@@ -17,21 +17,26 @@ echo "==> Recréation des dossiers migrations..."
 # et AVANT diagnostics (DiagnosticConsultation.visite → consultations.Visite)
 APPS=(
   core
-  referentiels
+  etablissements
   utilisateur
   permissions
   geographie
   patients
   antecedents
-  nutrition
+  nutritions
+  vaccinations
   obstetrique
   social
   developpement
   observations
+  evolutions
+  gabarit_observations
   consultations
-  parcours
+  admission
+  hospitalisation
   diagnostics
-  actes
+  paracliniques
+  traitements
 )
 
 for app in "${APPS[@]}"; do

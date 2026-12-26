@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from core.admin import BaseModelAdmin
-from .models import Allaitement, Alimentation, VaccinationPev, VaccinationHorsPev
+from .models import Allaitement, Alimentation
 
 
 @admin.register(Allaitement)

@@ -1,0 +1,31 @@
+"""
+Template tags M11 — actes.
+Permet de charger les données actes à la volée dans la fiche patient.
+"""
+from django import template
+
+from ..models import (
+    PrescriptionTraitement,
+)
+
+register = template.Library()
+
+
+@register.inclusion_tag(
+    'patients/partials_patient/_onglet_actes.html',
+    takes_context=True,
+)
+def onglet_actes(context, patient, limite=5):
+    """
+    Aperçu des actes d'un patient — utilisé dans l'onglet « Actes »
+    de la fiche patient.
+    """
+    return {
+        'patient': patient,
+        'user': context.get('user'),
+        'prescriptions_traitement': PrescriptionTraitement.objects.filter(
+            patient=patient
+        ).order_by('-date_heure')[:limite],
+        'nb_traitements': PrescriptionTraitement.objects.filter(patient=patient).count(),
+    }
+

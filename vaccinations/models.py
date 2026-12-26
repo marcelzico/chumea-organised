@@ -5,8 +5,6 @@ from core.models import BaseModel
 from patients.models import Patient
 from utilisateur.models import Utilisateur
 from .constants import (
-    ALLAITEMENT_CHOIX, ALIMENTATION_CONCLUSION_CHOIX,
-    APPETIT_CHOICES, FREQUENCE_CHOICES,
     CONCLUSION_VACCINATION_CHOIX,
 )
 
