@@ -1,90 +1,312 @@
 {% extends "base.html" %}
-{% block title %}{{ titre }} — CHUMEA{% endblock %}
-{% block content %}
+{% load static %}
 
-{# ═══════════════════════════════════════════════════════════════════ #}
-{#   EN-TÊTE : titre, numéro, boutons d'action globaux                #}
-{# ═══════════════════════════════════════════════════════════════════ #}
-<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
-  <div>
-    <h1 class="page-title">{{ titre }}</h1>
-    <p class="text-muted small mb-0">{{ object.numero_patient }}</p>
+{% block title %}{{ object.nom_complet }} — Dossier patient{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ===== Patient Dashboard Layout ===== */
+  .patient-dashboard {
+    display: flex;
+    min-height: calc(100vh - 56px);
+    background: #f5f7fa;
+  }
+
+  /* Sticky Header */
+  .patient-header {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    background: #fff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.75rem 1.25rem;
+  }
+
+  .patient-header-identity {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+  }
+
+  .patient-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .patient-meta {
+    font-size: 0.825rem;
+    color: #64748b;
+  }
+
+  /* Sidebar */
+  .patient-sidebar {
+    width: 240px;
+    flex-shrink: 0;
+    background: #fff;
+    border-right: 1px solid #e2e8f0;
+    overflow-y: auto;
+    position: sticky;
+    top: 73px; /* header height */
+    height: calc(100vh - 73px);
+  }
+
+  .sidebar-section {
+    padding: 1rem 0 0.25rem;
+  }
+
+  .sidebar-section-title {
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #94a3b8;
+    padding: 0 1rem 0.35rem;
+  }
+
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 1rem;
+    color: #334155;
+    text-decoration: none;
+    font-size: 0.875rem;
+    border-left: 3px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .sidebar-link:hover {
+    background: #f1f5f9;
+    color: #1e293b;
+  }
+
+  .sidebar-link.active {
+    background: #eff6ff;
+    color: #2563eb;
+    border-left-color: #2563eb;
+    font-weight: 500;
+  }
+
+  .sidebar-link i {
+    width: 18px;
+    text-align: center;
+    font-size: 1rem;
+  }
+
+  .sidebar-badge {
+    margin-left: auto;
+    font-size: 0.7rem;
+    background: #e2e8f0;
+    color: #475569;
+    padding: 0.1rem 0.4rem;
+    border-radius: 999px;
+  }
+
+  /* Main content */
+  .patient-main {
+    flex: 1;
+    padding: 1.25rem 1.5rem;
+    overflow-x: hidden;
+  }
+
+  /* Quick action buttons */
+  .btn-quick {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.65rem;
+  }
+
+  /* Cards for overview */
+  .summary-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    height: 100%;
+    transition: box-shadow 0.15s ease;
+  }
+
+  .summary-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .summary-card-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #64748b;
+    margin-bottom: 0.35rem;
+  }
+
+  .summary-card-value {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .summary-card-sub {
+    font-size: 0.8rem;
+    color: #94a3b8;
+  }
+
+  /* Timeline */
+  .timeline-item {
+    position: relative;
+    padding-left: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-left: 2px solid #e2e8f0;
+  }
+
+  .timeline-item:last-child {
+    border-left-color: transparent;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -6px;
+    top: 4px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #2563eb;
+    border: 2px solid #fff;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="patient-dashboard">
+
+  {# ========== STICKY HEADER ========== #}
+  <div class="patient-header w-100">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+      {# Identity #}
+      <div class="patient-header-identity">
+        <div class="patient-avatar">
+          {{ object.prenom|first|upper }}{{ object.nom|first|upper }}
+        </div>
+        <div>
+          <div class="fw-semibold fs-5 mb-0">{{ object.nom_complet }}</div>
+          <div class="patient-meta">
+            {{ object.numero_patient }}
+            · {{ object.age }} ans
+            · {{ object.get_genre_display }}
+            · Né(e) le {{ object.date_naissance|date:"d/m/Y" }}
+          </div>
+        </div>
+      </div>
+
+      {# Quick actions + more #}
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <a href="{% url 'patients_web:patient_update' object.pk %}" class="btn btn-outline-secondary btn-sm btn-quick">
+          <i class="bi bi-pencil"></i> Éditer
+        </a>
+
+        {# Primary quick actions – will be refined later #}
+        <div class="btn-group">
+          <button type="button" class="btn btn-primary btn-sm btn-quick dropdown-toggle" data-bs-toggle="dropdown">
+            <i class="bi bi-plus-lg"></i> Nouveau
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#">Consultation</a></li>
+            <li><a class="dropdown-item" href="#">Admission</a></li>
+            <li><a class="dropdown-item" href="#">Observation</a></li>
+            <li><a class="dropdown-item" href="#">Prescription</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'patients_web:document_create' object.pk %}">Document</a></li>
+          </ul>
+        </div>
+
+        {# More menu – critical info access #}
+        <div class="dropdown">
+          <button class="btn btn-outline-secondary btn-sm btn-quick" data-bs-toggle="dropdown">
+            <i class="bi bi-three-dots-vertical"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><h6 class="dropdown-header">Informations critiques</h6></li>
+            <li><a class="dropdown-item" href="?onglet=infos#allergies">Allergies & Alertes</a></li>
+            <li><a class="dropdown-item" href="?onglet=infos#antecedents">Antécédents majeurs</a></li>
+            <li><a class="dropdown-item" href="?onglet=infos">Groupe sanguin : {{ object.get_groupe_sanguin_display }}</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'patients_web:patient_liste' %}">
+              <i class="bi bi-arrow-left"></i> Retour à la liste
+            </a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="d-flex flex-wrap gap-2">
-    <a class="btn btn-outline-secondary btn-sm" href="{{ url_retour }}">
-      <i class="bi bi-arrow-left"></i><span class="d-none d-sm-inline"> Retour</span>
-    </a>
-    <a class="btn btn-outline-primary btn-sm" href="{% url url_update object.pk %}">
-      <i class="bi bi-pencil"></i> Éditer
-    </a>
-    <a class="btn btn-outline-danger btn-sm" href="{% url url_delete object.pk %}">
-      <i class="bi bi-trash"></i> Supprimer
-    </a>
+
+  {# ========== BODY : Sidebar + Content ========== #}
+  <div class="d-flex w-100">
+
+    {# LEFT SIDEBAR #}
+    {% include "patients/partials_patient/_sidebar.html" %}
+
+    {# MAIN CONTENT #}
+    <main class="patient-main">
+      {% if onglet_actif == 'overview' or onglet_actif == 'infos' or not onglet_actif %}
+        {% include "patients/partials_patient/_overview.html" %}
+
+      {% elif onglet_actif == 'contacts' %}
+        {% include "patients/partials_patient/_onglet_contacts.html" %}
+
+      {% elif onglet_actif == 'documents' %}
+        {% include "patients/partials_patient/_onglet_documents.html" %}
+
+      {% elif onglet_actif == 'nutrition' %}
+        {% include "patients/partials_patient/_onglet_nutrition.html" %}
+
+      {% elif onglet_actif == 'vaccinations' %}
+        {# Will be created later #}
+        <div class="alert alert-light border">Module Vaccinations — à connecter</div>
+
+      {% elif onglet_actif == 'obstetrique' %}
+        {% include "patients/partials_patient/_onglet_obstetrique.html" %}
+
+      {% elif onglet_actif == 'social' %}
+        {% include "patients/partials_patient/_onglet_social.html" %}
+
+      {% elif onglet_actif == 'developpement' %}
+        {% include "patients/partials_patient/_onglet_developpement.html" %}
+
+      {% elif onglet_actif == 'consultations' %}
+        {% load consultations_tags %}
+        {% onglet_consultations object %}
+
+      {% elif onglet_actif == 'admission' or onglet_actif == 'hospitalisation' %}
+        <div class="alert alert-light border">Module Admission / Hospitalisation — à connecter</div>
+
+      {% elif onglet_actif == 'diagnostics' %}
+        {% load diagnostics_tags %}
+        {% onglet_diagnostics object %}
+
+      {% elif onglet_actif == 'paracliniques' %}
+        <div class="alert alert-light border">Module Paracliniques — à connecter</div>
+
+      {% elif onglet_actif == 'traitements' %}
+        <div class="alert alert-light border">Module Traitements — à connecter</div>
+
+      {% elif onglet_actif == 'observations' %}
+        {% include "patients/partials_patient/_onglet_observations.html" %}
+
+      {% elif onglet_actif == 'antecedents' %}
+        <div class="alert alert-light border">Module Antécédents — à connecter</div>
+
+      {% else %}
+        <div class="alert alert-warning">Onglet inconnu</div>
+      {% endif %}
+    </main>
   </div>
 </div>
-
-{# ═══════════════════════════════════════════════════════════════════ #}
-{#   BARRE D'ONGLETS (partials_patient/_onglets.html)                 #}
-{# ═══════════════════════════════════════════════════════════════════ #}
-{% include "./partials_patient/_onglets.html" %}
-
-{# ═══════════════════════════════════════════════════════════════════ #}
-{#   CONTENU — 1 partial par onglet                                   #}
-{#   Pour ajouter un module : ajouter un {% elif %} + un {% include %} #}
-{# ═══════════════════════════════════════════════════════════════════ #}
-
-{% if onglet_actif == 'infos' or not onglet_actif %}
-  {% include "./partials_patient/_onglet_infos.html" %}
-
-{% elif onglet_actif == 'contacts' %}
-  {% include "./partials_patient/_onglet_contacts.html" %}
-
-{% elif onglet_actif == 'documents' %}
-  {% include "./partials_patient/_onglet_documents.html" %}
-
-{# ===== MODULE : nutrition (M06) ===== #}
-{% elif onglet_actif == 'nutrition' %}
-  {% include "./partials_patient/_onglet_nutrition.html" %}
-
-{% elif onglet_actif == 'obstetrique' %}
-  {% include "./partials_patient/_onglet_obstetrique.html" %}
-
-{% elif onglet_actif == 'social' %}
-  {% include "./partials_patient/_onglet_social.html" %}
-
-{% elif onglet_actif == 'developpement' %}
-  {% include "./partials_patient/_onglet_developpement.html" %}
-
-{# ===== MODULE : parcours (M10) ===== #}
-{% elif onglet_actif == 'parcours' %}
-  {% load parcours_tags %}
-  {% onglet_parcours object %}
-
-  {% elif onglet_actif == 'diagnostics' %}
-  {% load diagnostics_tags %}
-  {% onglet_diagnostics object %}
-
-  {% elif onglet_actif == 'actes' %}
-  {% load actes_tags %}
-  {% onglet_actes object %}
-
-  {# ===== MODULE : consultations (M12) ===== #}
-  {% elif onglet_actif == 'consultations' %}
-  {% load consultations_tags %}
-  {% onglet_consultations object %}
-
-  {# ===== MODULE : observations (M08) ===== #}
-  {% elif onglet_actif == 'observations' %}
-    {% include "./partials_patient/_onglet_observations.html" %}
-
-{# ===== MODULE : observations (M08) ===== #}
-{% comment %} {% elif onglet_actif == 'observations' %}
-  {% include "./partials_patient/_onglet_observations.html" %} {% endcomment %}
-
-{# ===== MODULE : antecedents (M0X) — à décommenter quand prêt ===== #}
-{# {% elif onglet_actif == 'antecedents' %} #}
-{#   {% include "partials_patient/_onglet_antecedents.html" %} #}
-
-{% endif %}
-
 {% endblock %}

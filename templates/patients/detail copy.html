@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}{{ titre }} — CHUMEA{% endblock %}
+{% block content %}
+
+{# ═══════════════════════════════════════════════════════════════════ #}
+{#   EN-TÊTE : titre, numéro, boutons d'action globaux                #}
+{# ═══════════════════════════════════════════════════════════════════ #}
+<div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+  <div>
+    <h1 class="page-title">{{ titre }}</h1>
+    <p class="text-muted small mb-0">{{ object.numero_patient }}</p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_retour }}">
+      <i class="bi bi-arrow-left"></i><span class="d-none d-sm-inline"> Retour</span>
+    </a>
+    <a class="btn btn-outline-primary btn-sm" href="{% url url_update object.pk %}">
+      <i class="bi bi-pencil"></i> Éditer
+    </a>
+    <a class="btn btn-outline-danger btn-sm" href="{% url url_delete object.pk %}">
+      <i class="bi bi-trash"></i> Supprimer
+    </a>
+  </div>
+</div>
+
+{# ═══════════════════════════════════════════════════════════════════ #}
+{#   BARRE D'ONGLETS (partials_patient/_onglets.html)                 #}
+{# ═══════════════════════════════════════════════════════════════════ #}
+{% include "./partials_patient/_onglets.html" %}
+
+{# ═══════════════════════════════════════════════════════════════════ #}
+{#   CONTENU — 1 partial par onglet                                   #}
+{#   Pour ajouter un module : ajouter un {% elif %} + un {% include %} #}
+{# ═══════════════════════════════════════════════════════════════════ #}
+
+{% if onglet_actif == 'infos' or not onglet_actif %}
+  {% include "./partials_patient/_onglet_infos.html" %}
+
+{% elif onglet_actif == 'contacts' %}
+  {% include "./partials_patient/_onglet_contacts.html" %}
+
+{% elif onglet_actif == 'documents' %}
+  {% include "./partials_patient/_onglet_documents.html" %}
+
+{# ===== MODULE : nutritions ===== #}
+{% elif onglet_actif == 'nutritions' %}
+  {% include "./partials_patient/_onglet_nutrition.html" %}
+
+{# ===== MODULE : Vaccinations ===== #}
+{% elif onglet_actif == 'vaccinations' %}
+  {% include "./partials_patient/_onglet_nutrition.html" %}
+
+{% elif onglet_actif == 'obstetrique' %}
+  {% include "./partials_patient/_onglet_obstetrique.html" %}
+
+{% elif onglet_actif == 'social' %}
+  {% include "./partials_patient/_onglet_social.html" %}
+
+{% elif onglet_actif == 'developpement' %}
+  {% include "./partials_patient/_onglet_developpement.html" %}
+
+{# ===== MODULE : admission ===== #}
+{% elif onglet_actif == 'admission' %}
+  {% load admission_tags %}
+  {% onglet_parcours object %}
+
+{# ===== MODULE : hospitalisation ===== #}
+{% elif onglet_actif == 'hospitalisation' %}
+  {% load hospitalisation_tags %}
+  {% onglet_parcours object %}
+
+  {% elif onglet_actif == 'diagnostics' %}
+  {% load diagnostics_tags %}
+  {% onglet_diagnostics object %}
+
+  {% elif onglet_actif == 'traitements' %}
+  {% load traitements_tags %}
+  {% onglet_actes object %}
+
+  {% elif onglet_actif == 'paracliniques' %}
+  {% load paracliniques_tags %}
+  {% onglet_actes object %}
+
+  {# ===== MODULE : consultations ===== #}
+  {% elif onglet_actif == 'consultations' %}
+  {% load consultations_tags %}
+  {% onglet_consultations object %}
+
+  {# ===== MODULE : observations ===== #}
+  {% elif onglet_actif == 'observations' %}
+    {% include "./partials_patient/_onglet_observations.html" %}
+
+{# ===== MODULE : evolutions ===== #}
+{% elif onglet_actif == 'evolutions' %}
+  {% include "./partials_patient/_onglet_observations.html" %}
+
+{# ===== MODULE : antecedents (M0X) — à décommenter quand prêt ===== #}
+{# {% elif onglet_actif == 'antecedents' %} #}
+{#   {% include "partials_patient/_onglet_antecedents.html" %} #}
+
+{% endif %}
+
+{% endblock %}
