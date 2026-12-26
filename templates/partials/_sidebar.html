@@ -10,8 +10,11 @@
     <a class="nav-link" href="{% url 'antecedents_web:accueil' %}">
       <i class="bi bi-clipboard-pulse"></i> Antécédents
     </a>
-    <a class="nav-link" href="{% url 'nutrition_web:accueil' %}">
+    <a class="nav-link" href="{% url 'nutritions_web:accueil' %}">
       <i class="bi bi-clipboard-pulse"></i> Nutritions
+    </a>
+    <a class="nav-link" href="{% url 'vaccinations_web:accueil' %}">
+      <i class="bi bi-clipboard-pulse"></i> Vaccinations
     </a>
     <a class="nav-link {% if '/obstetrique' in request.path %}active{% endif %}"
        href="{% url 'obstetrique_web:accueil' %}">

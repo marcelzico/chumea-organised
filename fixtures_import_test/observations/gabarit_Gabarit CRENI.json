@@ -1,0 +1,162 @@
+{
+  "type": "gabarit",
+  "nom": "Gabarit CRENI",
+  "description": "Observation Médicale dédié pour le service CRENI",
+  "categorie": "general",
+  "appareils": [
+    {
+      "appareil": "respiratoire",
+      "ordre": 1,
+      "description": "Examen de l'appariel respiratoire",
+      "temps": [
+        {
+          "nom": "inspection",
+          "ordre": 1,
+          "description": "",
+          "signes_cocher": [
+            {
+              "nom": "Cyanose",
+              "ordre": 0,
+              "description": ""
+            },
+            {
+              "nom": "Morphologie normale",
+              "ordre": 1,
+              "description": ""
+            },
+            {
+              "nom": "Amplitute thoracique",
+              "ordre": 2,
+              "description": ""
+            },
+            {
+              "nom": "Dyspnée",
+              "ordre": 3,
+              "description": ""
+            }
+          ],
+          "signes_completer": [
+            {
+              "nom": "Morphologie thoracique",
+              "type_valeur": "texte",
+              "options": [],
+              "unite": "",
+              "valeur_min": null,
+              "valeur_max": null,
+              "ordre": 0,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "nom": "palpation",
+          "ordre": 2,
+          "description": "",
+          "signes_cocher": [
+            {
+              "nom": "Douleur",
+              "ordre": 1,
+              "description": ""
+            }
+          ],
+          "signes_completer": [
+            {
+              "nom": "Localisation de la douleur",
+              "type_valeur": "texte",
+              "options": [],
+              "unite": "",
+              "valeur_min": null,
+              "valeur_max": null,
+              "ordre": 0,
+              "description": ""
+            },
+            {
+              "nom": "Localisation de la dimunition de la vibration vocale",
+              "type_valeur": "texte",
+              "options": [],
+              "unite": "",
+              "valeur_min": null,
+              "valeur_max": null,
+              "ordre": 0,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "nom": "percussion",
+          "ordre": 3,
+          "description": "",
+          "signes_cocher": [],
+          "signes_completer": []
+        },
+        {
+          "nom": "auscultation",
+          "ordre": 4,
+          "description": "",
+          "signes_cocher": [],
+          "signes_completer": []
+        }
+      ]
+    },
+    {
+      "appareil": "digestif",
+      "ordre": 2,
+      "description": "",
+      "temps": [
+        {
+          "nom": "inspection",
+          "ordre": 1,
+          "description": "",
+          "signes_cocher": [
+            {
+              "nom": "Distension abdominale",
+              "ordre": 0,
+              "description": ""
+            },
+            {
+              "nom": "Circulation veineuse collatérale",
+              "ordre": 0,
+              "description": ""
+            }
+          ],
+          "signes_completer": [
+            {
+              "nom": "lieu de la douleur",
+              "type_valeur": "texte",
+              "options": [],
+              "unite": "",
+              "valeur_min": null,
+              "valeur_max": null,
+              "ordre": 0,
+              "description": ""
+            }
+          ]
+        },
+        {
+          "nom": "palpation",
+          "ordre": 2,
+          "description": "",
+          "signes_cocher": [
+            {
+              "nom": "Défense abdominale",
+              "ordre": 0,
+              "description": ""
+            }
+          ],
+          "signes_completer": [
+            {
+              "nom": "flèche hépatique",
+              "type_valeur": "nombre",
+              "options": [],
+              "unite": "cm",
+              "valeur_min": null,
+              "valeur_max": null,
+              "ordre": 0,
+              "description": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

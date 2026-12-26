@@ -1,7 +1,7 @@
 from django.urls import path
 from . import views_patient as v
 
-app_name = 'vaccination_patient'
+app_name = 'vaccinations_patient'
 
 urlpatterns = [
     # Récap nutrition d'un patient (HTML ou JSON via ?format=json)

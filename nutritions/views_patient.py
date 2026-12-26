@@ -2,7 +2,7 @@
 Vues dédiées à l'intégration du module nutrition dans la fiche patient.
 Séparées de views_web.py pour ne pas polluer le CRUD générique.
 
-Principe : le patient est fixé par l'URL (/nutrition/patient/<uuid>/...).
+Principe : le patient est fixé par l'URL (/nutritions/patient/<uuid>/...).
 Les formulaires utilisés (*PatientForm) n'exposent PAS le champ 'patient',
 et form_valid() injecte patient + cree_par sur l'instance.
 """
@@ -50,7 +50,7 @@ def _contexte_retour(patient, titre, breadcrumb_extra=None):
 # ===========================================================================
 class PatientNutritionDetailView(LoginRequiredMixin, View):
     """
-    GET /nutrition/patient/<uuid:patient_pk>/
+    GET /nutritions/patient/<uuid:patient_pk>/
       - ?format=json → JSON (pour AJAX depuis patients/detail.html)
       - sinon → HTML (page autonome)
     """
@@ -72,7 +72,7 @@ class PatientNutritionDetailView(LoginRequiredMixin, View):
                     'type': allaitement.get_type_allaitement_display(),
                     'age_diversification': allaitement.age_diversification,
                     'age_sevrage': allaitement.age_sevrage,
-                    'url_detail': reverse('nutrition_web:allaitement_detail', args=[allaitement.pk]),
+                    'url_detail': reverse('nutritions_web:allaitement_detail', args=[allaitement.pk]),
                 } if allaitement else None,
     
                 'alimentations': [
@@ -81,7 +81,7 @@ class PatientNutritionDetailView(LoginRequiredMixin, View):
                         'type_alimentation': a.type_alimentation,
                         'conclusion': a.get_conclusion_display() if a.conclusion else None,
                         'created_at': a.created_at.isoformat(),
-                        'url_detail': reverse('nutrition_web:alimentation_detail', args=[a.pk]),
+                        'url_detail': reverse('nutritions_web:alimentation_detail', args=[a.pk]),
                     } for a in alimentations
                 ],
             })
@@ -98,7 +98,7 @@ class PatientNutritionDetailView(LoginRequiredMixin, View):
                 ('Nutrition', None),
             ],
         }
-        return render(request, 'nutrition/patient_nutrition.html', ctx)
+        return render(request, 'nutritions/patient_nutrition.html', ctx)
 
 
 # ===========================================================================
@@ -107,7 +107,7 @@ class PatientNutritionDetailView(LoginRequiredMixin, View):
 class PatientAllaitementCreateView(LoginRequiredMixin, CreateView):
     model = Allaitement
     form_class = AllaitementPatientForm
-    template_name = 'nutrition/allaitement_form.html'
+    template_name = 'nutritions/allaitement_form.html'
 
     def dispatch(self, request, *args, **kwargs):
         self.patient = get_object_or_404(Patient, pk=kwargs['patient_pk'])
@@ -132,7 +132,7 @@ class PatientAllaitementCreateView(LoginRequiredMixin, CreateView):
 class PatientAllaitementUpdateView(LoginRequiredMixin, UpdateView):
     model = Allaitement
     form_class = AllaitementPatientForm
-    template_name = 'nutrition/allaitement_form.html'
+    template_name = 'nutritions/allaitement_form.html'
 
     def dispatch(self, request, *args, **kwargs):
         self.patient = get_object_or_404(Patient, pk=kwargs['patient_pk'])
@@ -163,7 +163,7 @@ class PatientAllaitementUpdateView(LoginRequiredMixin, UpdateView):
 class PatientAlimentationCreateView(LoginRequiredMixin, CreateView):
     model = Alimentation
     form_class = AlimentationPatientForm
-    template_name = 'nutrition/alimentation_form.html'
+    template_name = 'nutritions/alimentation_form.html'
 
     def dispatch(self, request, *args, **kwargs):
         self.patient = get_object_or_404(Patient, pk=kwargs['patient_pk'])
@@ -191,7 +191,7 @@ class PatientAlimentationCreateView(LoginRequiredMixin, CreateView):
 # ===========================================================================
 class PatientAllaitementDeleteView(LoginRequiredMixin, DeleteView):
     model = Allaitement
-    template_name = 'nutrition/confirm_delete.html'
+    template_name = 'nutritions/confirm_delete.html'
 
     def dispatch(self, request, *args, **kwargs):
         self.patient = get_object_or_404(Patient, pk=kwargs['patient_pk'])
@@ -212,7 +212,7 @@ class PatientAllaitementDeleteView(LoginRequiredMixin, DeleteView):
 
 class PatientAlimentationDeleteView(LoginRequiredMixin, DeleteView):
     model = Alimentation
-    template_name = 'nutrition/confirm_delete.html'
+    template_name = 'nutritions/confirm_delete.html'
 
     def dispatch(self, request, *args, **kwargs):
         self.patient = get_object_or_404(Patient, pk=kwargs['patient_pk'])

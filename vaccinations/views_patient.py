@@ -2,7 +2,7 @@
 Vues dédiées à l'intégration du module nutrition dans la fiche patient.
 Séparées de views_web.py pour ne pas polluer le CRUD générique.
 
-Principe : le patient est fixé par l'URL (/nutrition/patient/<uuid>/...).
+Principe : le patient est fixé par l'URL (/vaccinations/patient/<uuid>/...).
 Les formulaires utilisés (*PatientForm) n'exposent PAS le champ 'patient',
 et form_valid() injecte patient + cree_par sur l'instance.
 """
@@ -50,7 +50,7 @@ def _contexte_retour(patient, titre, breadcrumb_extra=None):
 # ===========================================================================
 class PatientVaccinationDetailView(LoginRequiredMixin, View):
     """
-    GET /nutrition/patient/<uuid:patient_pk>/
+    GET /vaccinations/patient/<uuid:patient_pk>/
       - ?format=json → JSON (pour AJAX depuis patients/detail.html)
       - sinon → HTML (page autonome)
     """
@@ -71,7 +71,7 @@ class PatientVaccinationDetailView(LoginRequiredMixin, View):
                     'id': str(vaccination_pev.pk),
                     'carnet_ref': vaccination_pev.carnet_ref,
                     'conclusion': vaccination_pev.get_conclusion_display(),
-                    'url_detail': reverse('nutrition_web:vaccination_pev_detail', args=[vaccination_pev.pk]),
+                    'url_detail': reverse('vaccinations_web:vaccination_pev_detail', args=[vaccination_pev.pk]),
                 } if vaccination_pev else None,
                 'vaccinations_hors_pev': [
                     {
@@ -80,7 +80,7 @@ class PatientVaccinationDetailView(LoginRequiredMixin, View):
                         'dose_recu': v.dose_recu,
                         'dose_total_prevu': v.dose_total_prevu,
                         'date': v.date.isoformat() if v.date else None,
-                        'url_detail': reverse('nutrition_web:vaccination_hors_pev_detail', args=[v.pk]),
+                        'url_detail': reverse('vaccinations_web:vaccination_hors_pev_detail', args=[v.pk]),
                     } for v in vaccinations_hors_pev
                 ],
             })
@@ -97,7 +97,7 @@ class PatientVaccinationDetailView(LoginRequiredMixin, View):
                 ('Nutrition', None),
             ],
         }
-        return render(request, 'nutrition/patient_nutrition.html', ctx)
+        return render(request, 'vaccinations/patient_nutrition.html', ctx)
 
 
 
@@ -107,7 +107,7 @@ class PatientVaccinationDetailView(LoginRequiredMixin, View):
 class PatientVaccinationPevCreateView(LoginRequiredMixin, CreateView):
     model = VaccinationPev
     form_class = VaccinationPevPatientForm
-    template_name = 'nutrition/vaccination_pev_form.html'
+    template_name = 'vaccinations/vaccination_pev_form.html'
 
     def dispatch(self, request, *args, **kwargs):
         self.patient = get_object_or_404(Patient, pk=kwargs['patient_pk'])
@@ -132,7 +132,7 @@ class PatientVaccinationPevCreateView(LoginRequiredMixin, CreateView):
 class PatientVaccinationPevUpdateView(LoginRequiredMixin, UpdateView):
     model = VaccinationPev
     form_class = VaccinationPevPatientForm
-    template_name = 'nutrition/vaccination_pev_form.html'
+    template_name = 'vaccinations/vaccination_pev_form.html'
 
     def dispatch(self, request, *args, **kwargs):
         self.patient = get_object_or_404(Patient, pk=kwargs['patient_pk'])
@@ -163,7 +163,7 @@ class PatientVaccinationPevUpdateView(LoginRequiredMixin, UpdateView):
 class PatientVaccinationHorsPevCreateView(LoginRequiredMixin, CreateView):
     model = VaccinationHorsPev
     form_class = VaccinationHorsPevPatientForm
-    template_name = 'nutrition/vaccination_hors_pev_form.html'
+    template_name = 'vaccinations/vaccination_hors_pev_form.html'
 
     def dispatch(self, request, *args, **kwargs):
         self.patient = get_object_or_404(Patient, pk=kwargs['patient_pk'])
@@ -192,7 +192,7 @@ class PatientVaccinationHorsPevCreateView(LoginRequiredMixin, CreateView):
 
 class PatientVaccinationPevDeleteView(LoginRequiredMixin, DeleteView):
     model = VaccinationPev
-    template_name = 'nutrition/confirm_delete.html'
+    template_name = 'vaccinations/confirm_delete.html'
 
     def dispatch(self, request, *args, **kwargs):
         self.patient = get_object_or_404(Patient, pk=kwargs['patient_pk'])
@@ -213,7 +213,7 @@ class PatientVaccinationPevDeleteView(LoginRequiredMixin, DeleteView):
 
 class PatientVaccinationHorsPevDeleteView(LoginRequiredMixin, DeleteView):
     model = VaccinationHorsPev
-    template_name = 'nutrition/confirm_delete.html'
+    template_name = 'vaccinations/confirm_delete.html'
 
     def dispatch(self, request, *args, **kwargs):
         self.patient = get_object_or_404(Patient, pk=kwargs['patient_pk'])

@@ -29,7 +29,7 @@ from .forms import (
 # ===========================================================================
 @login_required
 def accueil(request):
-    return render(request, 'nutrition/accueil.html', {
+    return render(request, 'vaccinations/accueil.html', {
         'total_vaccinations_pev': VaccinationPev.objects.count(),
         'total_vaccinations_hors_pev': VaccinationHorsPev.objects.count(),
         'titre': 'Nutrition & Vaccination',
@@ -62,7 +62,7 @@ def api_patients(request):
 # ===========================================================================
 class VaccinationPevListView(LoginRequiredMixin, ListView):
     model = VaccinationPev
-    template_name = 'nutrition/vaccination_pev_liste.html'
+    template_name = 'vaccinations/vaccination_pev_liste.html'
     paginate_by = 25
     ordering = ('patient__numero_patient',)
 
@@ -83,31 +83,31 @@ class VaccinationPevListView(LoginRequiredMixin, ListView):
             'titre': 'Vaccinations PEV',
             'form_recherche': SearchForm(self.request.GET or None),
             'q': self.request.GET.get('q', ''),
-            'url_create': 'nutrition_web:vaccination_pev_create',
-            'url_update': 'nutrition_web:vaccination_pev_update',
-            'url_delete': 'nutrition_web:vaccination_pev_delete',
-            'url_detail': 'nutrition_web:vaccination_pev_detail',
-            'url_import': 'nutrition_web:vaccination_pev_import',
-            'url_export': 'nutrition_web:vaccination_pev_export',
-            'breadcrumb_items': [('Nutrition', reverse('nutrition_web:accueil')), ('Vaccinations PEV', None)],
+            'url_create': 'vaccinations_web:vaccination_pev_create',
+            'url_update': 'vaccinations_web:vaccination_pev_update',
+            'url_delete': 'vaccinations_web:vaccination_pev_delete',
+            'url_detail': 'vaccinations_web:vaccination_pev_detail',
+            'url_import': 'vaccinations_web:vaccination_pev_import',
+            'url_export': 'vaccinations_web:vaccination_pev_export',
+            'breadcrumb_items': [('Nutrition', reverse('vaccinations_web:accueil')), ('Vaccinations PEV', None)],
         })
         return ctx
 
 
 class VaccinationPevDetailView(LoginRequiredMixin, DetailView):
     model = VaccinationPev
-    template_name = 'nutrition/detail.html'
+    template_name = 'vaccinations/detail.html'
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': f"Vaccination PEV — {self.object.patient.nom_complet}",
-            'url_retour': reverse('nutrition_web:vaccination_pev_liste'),
-            'url_update': 'nutrition_web:vaccination_pev_update',
-            'url_delete': 'nutrition_web:vaccination_pev_delete',
+            'url_retour': reverse('vaccinations_web:vaccination_pev_liste'),
+            'url_update': 'vaccinations_web:vaccination_pev_update',
+            'url_delete': 'vaccinations_web:vaccination_pev_delete',
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Vaccinations PEV', reverse('nutrition_web:vaccination_pev_liste')),
+                ('Nutrition', reverse('vaccinations_web:accueil')),
+                ('Vaccinations PEV', reverse('vaccinations_web:vaccination_pev_liste')),
                 (self.object.patient.nom_complet, None),
             ],
             'objet_type': 'vaccination_pev',
@@ -118,7 +118,7 @@ class VaccinationPevDetailView(LoginRequiredMixin, DetailView):
 class VaccinationPevCreateView(LoginRequiredMixin, CreateView):
     model = VaccinationPev
     form_class = VaccinationPevForm
-    template_name = 'nutrition/vaccination_pev_form.html'
+    template_name = 'vaccinations/vaccination_pev_form.html'
 
     def get_initial(self):
         init = super().get_initial()
@@ -134,16 +134,16 @@ class VaccinationPevCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         messages.success(self.request, 'Vaccination PEV enregistrée.')
-        return reverse('nutrition_web:vaccination_pev_detail', kwargs={'pk': self.object.pk})
+        return reverse('vaccinations_web:vaccination_pev_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': getattr(self, 'titre_page', None) or 'Nouvelle vaccination PEV',
-            'url_retour': reverse('nutrition_web:vaccination_pev_liste'),
+            'url_retour': reverse('vaccinations_web:vaccination_pev_liste'),
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Vaccinations PEV', reverse('nutrition_web:vaccination_pev_liste')),
+                ('Nutrition', reverse('vaccinations_web:accueil')),
+                ('Vaccinations PEV', reverse('vaccinations_web:vaccination_pev_liste')),
                 ('Nouveau', None),
             ],
         })
@@ -153,21 +153,21 @@ class VaccinationPevCreateView(LoginRequiredMixin, CreateView):
 class VaccinationPevUpdateView(LoginRequiredMixin, UpdateView):
     model = VaccinationPev
     form_class = VaccinationPevForm
-    template_name = 'nutrition/vaccination_pev_form.html'
+    template_name = 'vaccinations/vaccination_pev_form.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Vaccination PEV modifiée.')
-        return reverse('nutrition_web:vaccination_pev_detail', kwargs={'pk': self.object.pk})
+        return reverse('vaccinations_web:vaccination_pev_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        url_detail = reverse('nutrition_web:vaccination_pev_detail', args=[self.object.pk])
+        url_detail = reverse('vaccinations_web:vaccination_pev_detail', args=[self.object.pk])
         ctx.update({
             'titre': getattr(self, 'titre_page', None) or f'Modifier — {self.object.patient.nom_complet}',
             'url_retour': url_detail,
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Vaccinations PEV', reverse('nutrition_web:vaccination_pev_liste')),
+                ('Nutrition', reverse('vaccinations_web:accueil')),
+                ('Vaccinations PEV', reverse('vaccinations_web:vaccination_pev_liste')),
                 (self.object.patient.nom_complet, url_detail),
                 ('Modifier', None),
             ],
@@ -177,20 +177,20 @@ class VaccinationPevUpdateView(LoginRequiredMixin, UpdateView):
 
 class VaccinationPevDeleteView(LoginRequiredMixin, DeleteView):
     model = VaccinationPev
-    template_name = 'nutrition/confirm_delete.html'
+    template_name = 'vaccinations/confirm_delete.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Vaccination PEV supprimée.')
-        return reverse_lazy('nutrition_web:vaccination_pev_liste')
+        return reverse_lazy('vaccinations_web:vaccination_pev_liste')
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': f'Supprimer — Vaccination PEV de {self.object.patient.nom_complet}',
-            'url_retour': reverse('nutrition_web:vaccination_pev_liste'),
+            'url_retour': reverse('vaccinations_web:vaccination_pev_liste'),
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Vaccinations PEV', reverse('nutrition_web:vaccination_pev_liste')),
+                ('Nutrition', reverse('vaccinations_web:accueil')),
+                ('Vaccinations PEV', reverse('vaccinations_web:vaccination_pev_liste')),
                 ('Supprimer', None),
             ],
         })
@@ -202,7 +202,7 @@ class VaccinationPevDeleteView(LoginRequiredMixin, DeleteView):
 # ===========================================================================
 class VaccinationHorsPevListView(LoginRequiredMixin, ListView):
     model = VaccinationHorsPev
-    template_name = 'nutrition/vaccination_hors_pev_liste.html'
+    template_name = 'vaccinations/vaccination_hors_pev_liste.html'
     paginate_by = 25
     ordering = ('patient__numero_patient', '-date')
 
@@ -227,31 +227,31 @@ class VaccinationHorsPevListView(LoginRequiredMixin, ListView):
             'titre': 'Vaccinations hors PEV',
             'form_recherche': SearchForm(self.request.GET or None),
             'q': self.request.GET.get('q', ''),
-            'url_create': 'nutrition_web:vaccination_hors_pev_create',
-            'url_update': 'nutrition_web:vaccination_hors_pev_update',
-            'url_delete': 'nutrition_web:vaccination_hors_pev_delete',
-            'url_detail': 'nutrition_web:vaccination_hors_pev_detail',
-            'url_import': 'nutrition_web:vaccination_hors_pev_import',
-            'url_export': 'nutrition_web:vaccination_hors_pev_export',
-            'breadcrumb_items': [('Nutrition', reverse('nutrition_web:accueil')), ('Vaccinations hors PEV', None)],
+            'url_create': 'vaccinations_web:vaccination_hors_pev_create',
+            'url_update': 'vaccinations_web:vaccination_hors_pev_update',
+            'url_delete': 'vaccinations_web:vaccination_hors_pev_delete',
+            'url_detail': 'vaccinations_web:vaccination_hors_pev_detail',
+            'url_import': 'vaccinations_web:vaccination_hors_pev_import',
+            'url_export': 'vaccinations_web:vaccination_hors_pev_export',
+            'breadcrumb_items': [('Nutrition', reverse('vaccinations_web:accueil')), ('Vaccinations hors PEV', None)],
         })
         return ctx
 
 
 class VaccinationHorsPevDetailView(LoginRequiredMixin, DetailView):
     model = VaccinationHorsPev
-    template_name = 'nutrition/detail.html'
+    template_name = 'vaccinations/detail.html'
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': f"Vaccination hors PEV — {self.object.patient.nom_complet}",
-            'url_retour': reverse('nutrition_web:vaccination_hors_pev_liste'),
-            'url_update': 'nutrition_web:vaccination_hors_pev_update',
-            'url_delete': 'nutrition_web:vaccination_hors_pev_delete',
+            'url_retour': reverse('vaccinations_web:vaccination_hors_pev_liste'),
+            'url_update': 'vaccinations_web:vaccination_hors_pev_update',
+            'url_delete': 'vaccinations_web:vaccination_hors_pev_delete',
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Vaccinations hors PEV', reverse('nutrition_web:vaccination_hors_pev_liste')),
+                ('Nutrition', reverse('vaccinations_web:accueil')),
+                ('Vaccinations hors PEV', reverse('vaccinations_web:vaccination_hors_pev_liste')),
                 (self.object.patient.nom_complet, None),
             ],
             'objet_type': 'vaccination_hors_pev',
@@ -262,7 +262,7 @@ class VaccinationHorsPevDetailView(LoginRequiredMixin, DetailView):
 class VaccinationHorsPevCreateView(LoginRequiredMixin, CreateView):
     model = VaccinationHorsPev
     form_class = VaccinationHorsPevForm
-    template_name = 'nutrition/vaccination_hors_pev_form.html'
+    template_name = 'vaccinations/vaccination_hors_pev_form.html'
 
     def get_initial(self):
         init = super().get_initial()
@@ -278,16 +278,16 @@ class VaccinationHorsPevCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         messages.success(self.request, 'Vaccination hors PEV enregistrée.')
-        return reverse('nutrition_web:vaccination_hors_pev_detail', kwargs={'pk': self.object.pk})
+        return reverse('vaccinations_web:vaccination_hors_pev_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': getattr(self, 'titre_page', None) or 'Nouvelle vaccination hors PEV',
-            'url_retour': reverse('nutrition_web:vaccination_hors_pev_liste'),
+            'url_retour': reverse('vaccinations_web:vaccination_hors_pev_liste'),
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Vaccinations hors PEV', reverse('nutrition_web:vaccination_hors_pev_liste')),
+                ('Nutrition', reverse('vaccinations_web:accueil')),
+                ('Vaccinations hors PEV', reverse('vaccinations_web:vaccination_hors_pev_liste')),
                 ('Nouveau', None),
             ],
         })
@@ -297,21 +297,21 @@ class VaccinationHorsPevCreateView(LoginRequiredMixin, CreateView):
 class VaccinationHorsPevUpdateView(LoginRequiredMixin, UpdateView):
     model = VaccinationHorsPev
     form_class = VaccinationHorsPevForm
-    template_name = 'nutrition/vaccination_hors_pev_form.html'
+    template_name = 'vaccinations/vaccination_hors_pev_form.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Vaccination hors PEV modifiée.')
-        return reverse('nutrition_web:vaccination_hors_pev_detail', kwargs={'pk': self.object.pk})
+        return reverse('vaccinations_web:vaccination_hors_pev_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        url_detail = reverse('nutrition_web:vaccination_hors_pev_detail', args=[self.object.pk])
+        url_detail = reverse('vaccinations_web:vaccination_hors_pev_detail', args=[self.object.pk])
         ctx.update({
             'titre': getattr(self, 'titre_page', None) or f'Modifier — {self.object.patient.nom_complet}',
             'url_retour': url_detail,
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Vaccinations hors PEV', reverse('nutrition_web:vaccination_hors_pev_liste')),
+                ('Nutrition', reverse('vaccinations_web:accueil')),
+                ('Vaccinations hors PEV', reverse('vaccinations_web:vaccination_hors_pev_liste')),
                 (self.object.patient.nom_complet, url_detail),
                 ('Modifier', None),
             ],
@@ -321,20 +321,20 @@ class VaccinationHorsPevUpdateView(LoginRequiredMixin, UpdateView):
 
 class VaccinationHorsPevDeleteView(LoginRequiredMixin, DeleteView):
     model = VaccinationHorsPev
-    template_name = 'nutrition/confirm_delete.html'
+    template_name = 'vaccinations/confirm_delete.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Vaccination hors PEV supprimée.')
-        return reverse_lazy('nutrition_web:vaccination_hors_pev_liste')
+        return reverse_lazy('vaccinations_web:vaccination_hors_pev_liste')
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': f'Supprimer — Vaccination hors PEV de {self.object.patient.nom_complet}',
-            'url_retour': reverse('nutrition_web:vaccination_hors_pev_liste'),
+            'url_retour': reverse('vaccinations_web:vaccination_hors_pev_liste'),
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Vaccinations hors PEV', reverse('nutrition_web:vaccination_hors_pev_liste')),
+                ('Nutrition', reverse('vaccinations_web:accueil')),
+                ('Vaccinations hors PEV', reverse('vaccinations_web:vaccination_hors_pev_liste')),
                 ('Supprimer', None),
             ],
         })
@@ -364,7 +364,7 @@ def _vue_import(request, *, modele, form_class, titre, url_liste_name,
                         messages.success(request, f'{rapport.nb_valides} ligne(s) importée(s).')
                     else:
                         messages.warning(request, f'{rapport.nb_valides} importée(s), {rapport.nb_invalides} en erreur.')
-                return render(request, 'nutrition/import.html', {
+                return render(request, 'vaccinations/import.html', {
                     'form': form, 'rapport': rapport, 'titre': titre,
                     'url_retour': reverse(url_liste_name),
                     'colonnes_exemple': colonnes_exemple,
@@ -376,7 +376,7 @@ def _vue_import(request, *, modele, form_class, titre, url_liste_name,
     else:
         form = ImportFileForm()
 
-    return render(request, 'nutrition/import.html', {
+    return render(request, 'vaccinations/import.html', {
         'form': form, 'titre': titre,
         'url_retour': reverse(url_liste_name),
         'colonnes_exemple': colonnes_exemple, 'exemple_ligne': exemple_ligne,
@@ -410,7 +410,7 @@ def _vue_export(request, *, modele, modele_label, prefixe, url_liste_name):
             return resp
     else:
         form = ExportForm()
-    return render(request, 'nutrition/export.html', {
+    return render(request, 'vaccinations/export.html', {
         'form': form,
         'titre': f'Exporter — {modele._meta.verbose_name_plural}',
         'url_retour': reverse(url_liste_name),
@@ -423,7 +423,7 @@ def _vue_export(request, *, modele, modele_label, prefixe, url_liste_name):
 def vaccination_pev_import(request):
     return _vue_import(
         request, modele=VaccinationPev, form_class=VaccinationPevImportForm,
-        titre='Vaccinations PEV', url_liste_name='nutrition_web:vaccination_pev_liste',
+        titre='Vaccinations PEV', url_liste_name='vaccinations_web:vaccination_pev_liste',
         modele_label='VaccinationPev', config_fk=FK_CONFIG['VaccinationPev'],
     )
 
@@ -431,14 +431,14 @@ def vaccination_pev_import(request):
 @login_required
 def vaccination_pev_export(request):
     return _vue_export(request, modele=VaccinationPev, modele_label='VaccinationPev',
-                       prefixe='vaccinations_pev', url_liste_name='nutrition_web:vaccination_pev_liste')
+                       prefixe='vaccinations_pev', url_liste_name='vaccinations_web:vaccination_pev_liste')
 
 
 @login_required
 def vaccination_hors_pev_import(request):
     return _vue_import(
         request, modele=VaccinationHorsPev, form_class=VaccinationHorsPevImportForm,
-        titre='Vaccinations hors PEV', url_liste_name='nutrition_web:vaccination_hors_pev_liste',
+        titre='Vaccinations hors PEV', url_liste_name='vaccinations_web:vaccination_hors_pev_liste',
         modele_label='VaccinationHorsPev', config_fk=FK_CONFIG['VaccinationHorsPev'],
     )
 
@@ -446,5 +446,5 @@ def vaccination_hors_pev_import(request):
 @login_required
 def vaccination_hors_pev_export(request):
     return _vue_export(request, modele=VaccinationHorsPev, modele_label='VaccinationHorsPev',
-                       prefixe='vaccinations_hors_pev', url_liste_name='nutrition_web:vaccination_hors_pev_liste')
+                       prefixe='vaccinations_hors_pev', url_liste_name='vaccinations_web:vaccination_hors_pev_liste')
     

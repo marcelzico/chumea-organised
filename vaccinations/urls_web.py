@@ -1,7 +1,7 @@
 from django.urls import path
 from . import views_web as v
 
-app_name = 'vaccination_web'
+app_name = 'vaccinations_web'
 
 urlpatterns = [
     # Accueil

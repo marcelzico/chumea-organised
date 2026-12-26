@@ -29,7 +29,7 @@ from .forms import (
 # ===========================================================================
 @login_required
 def accueil(request):
-    return render(request, 'nutrition/accueil.html', {
+    return render(request, 'nutritions/accueil.html', {
         'total_allaitements': Allaitement.objects.count(),
         'total_alimentations': Alimentation.objects.count(),
         'titre': 'Nutrition & Vaccination',
@@ -62,7 +62,7 @@ def api_patients(request):
 # ===========================================================================
 class AllaitementListView(LoginRequiredMixin, ListView):
     model = Allaitement
-    template_name = 'nutrition/allaitement_liste.html'
+    template_name = 'nutritions/allaitement_liste.html'
     paginate_by = 25
     ordering = ('patient__numero_patient',)
 
@@ -83,31 +83,31 @@ class AllaitementListView(LoginRequiredMixin, ListView):
             'titre': 'Allaitements',
             'form_recherche': SearchForm(self.request.GET or None),
             'q': self.request.GET.get('q', ''),
-            'url_create': 'nutrition_web:allaitement_create',
-            'url_update': 'nutrition_web:allaitement_update',
-            'url_delete': 'nutrition_web:allaitement_delete',
-            'url_detail': 'nutrition_web:allaitement_detail',
-            'url_import': 'nutrition_web:allaitement_import',
-            'url_export': 'nutrition_web:allaitement_export',
-            'breadcrumb_items': [('Nutrition', reverse('nutrition_web:accueil')), ('Allaitements', None)],
+            'url_create': 'nutritions_web:allaitement_create',
+            'url_update': 'nutritions_web:allaitement_update',
+            'url_delete': 'nutritions_web:allaitement_delete',
+            'url_detail': 'nutritions_web:allaitement_detail',
+            'url_import': 'nutritions_web:allaitement_import',
+            'url_export': 'nutritions_web:allaitement_export',
+            'breadcrumb_items': [('Nutrition', reverse('nutritions_web:accueil')), ('Allaitements', None)],
         })
         return ctx
 
 
 class AllaitementDetailView(LoginRequiredMixin, DetailView):
     model = Allaitement
-    template_name = 'nutrition/detail.html'
+    template_name = 'nutritions/detail.html'
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': f"Allaitement — {self.object.patient.nom_complet}",
-            'url_retour': reverse('nutrition_web:allaitement_liste'),
-            'url_update': 'nutrition_web:allaitement_update',
-            'url_delete': 'nutrition_web:allaitement_delete',
+            'url_retour': reverse('nutritions_web:allaitement_liste'),
+            'url_update': 'nutritions_web:allaitement_update',
+            'url_delete': 'nutritions_web:allaitement_delete',
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Allaitements', reverse('nutrition_web:allaitement_liste')),
+                ('Nutrition', reverse('nutritions_web:accueil')),
+                ('Allaitements', reverse('nutritions_web:allaitement_liste')),
                 (self.object.patient.nom_complet, None),
             ],
             'objet_type': 'allaitement',
@@ -118,7 +118,7 @@ class AllaitementDetailView(LoginRequiredMixin, DetailView):
 class AllaitementCreateView(LoginRequiredMixin, CreateView):
     model = Allaitement
     form_class = AllaitementForm
-    template_name = 'nutrition/allaitement_form.html'
+    template_name = 'nutritions/allaitement_form.html'
 
     def get_initial(self):
         init = super().get_initial()
@@ -134,16 +134,16 @@ class AllaitementCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         messages.success(self.request, 'Allaitement enregistré.')
-        return reverse('nutrition_web:allaitement_detail', kwargs={'pk': self.object.pk})
+        return reverse('nutritions_web:allaitement_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': getattr(self, 'titre_page', None) or 'Nouvel allaitement',
-            'url_retour': reverse('nutrition_web:allaitement_liste'),
+            'url_retour': reverse('nutritions_web:allaitement_liste'),
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Allaitements', reverse('nutrition_web:allaitement_liste')),
+                ('Nutrition', reverse('nutritions_web:accueil')),
+                ('Allaitements', reverse('nutritions_web:allaitement_liste')),
                 ('Nouveau', None),
             ],
         })
@@ -153,21 +153,21 @@ class AllaitementCreateView(LoginRequiredMixin, CreateView):
 class AllaitementUpdateView(LoginRequiredMixin, UpdateView):
     model = Allaitement
     form_class = AllaitementForm
-    template_name = 'nutrition/allaitement_form.html'
+    template_name = 'nutritions/allaitement_form.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Allaitement modifié.')
-        return reverse('nutrition_web:allaitement_detail', kwargs={'pk': self.object.pk})
+        return reverse('nutritions_web:allaitement_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        url_detail = reverse('nutrition_web:allaitement_detail', args=[self.object.pk])
+        url_detail = reverse('nutritions_web:allaitement_detail', args=[self.object.pk])
         ctx.update({
             'titre': getattr(self, 'titre_page', None) or f'Modifier — {self.object.patient.nom_complet}',
             'url_retour': url_detail,
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Allaitements', reverse('nutrition_web:allaitement_liste')),
+                ('Nutrition', reverse('nutritions_web:accueil')),
+                ('Allaitements', reverse('nutritions_web:allaitement_liste')),
                 (self.object.patient.nom_complet, url_detail),
                 ('Modifier', None),
             ],
@@ -177,20 +177,20 @@ class AllaitementUpdateView(LoginRequiredMixin, UpdateView):
 
 class AllaitementDeleteView(LoginRequiredMixin, DeleteView):
     model = Allaitement
-    template_name = 'nutrition/confirm_delete.html'
+    template_name = 'nutritions/confirm_delete.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Allaitement supprimé.')
-        return reverse_lazy('nutrition_web:allaitement_liste')
+        return reverse_lazy('nutritions_web:allaitement_liste')
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': f'Supprimer — Allaitement de {self.object.patient.nom_complet}',
-            'url_retour': reverse('nutrition_web:allaitement_liste'),
+            'url_retour': reverse('nutritions_web:allaitement_liste'),
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Allaitements', reverse('nutrition_web:allaitement_liste')),
+                ('Nutrition', reverse('nutritions_web:accueil')),
+                ('Allaitements', reverse('nutritions_web:allaitement_liste')),
                 ('Supprimer', None),
             ],
         })
@@ -202,7 +202,7 @@ class AllaitementDeleteView(LoginRequiredMixin, DeleteView):
 # ===========================================================================
 class AlimentationListView(LoginRequiredMixin, ListView):
     model = Alimentation
-    template_name = 'nutrition/alimentation_liste.html'
+    template_name = 'nutritions/alimentation_liste.html'
     paginate_by = 25
     ordering = ('-created_at',)
 
@@ -226,31 +226,31 @@ class AlimentationListView(LoginRequiredMixin, ListView):
             'titre': 'Alimentations',
             'form_recherche': SearchForm(self.request.GET or None),
             'q': self.request.GET.get('q', ''),
-            'url_create': 'nutrition_web:alimentation_create',
-            'url_update': 'nutrition_web:alimentation_update',
-            'url_delete': 'nutrition_web:alimentation_delete',
-            'url_detail': 'nutrition_web:alimentation_detail',
-            'url_import': 'nutrition_web:alimentation_import',
-            'url_export': 'nutrition_web:alimentation_export',
-            'breadcrumb_items': [('Nutrition', reverse('nutrition_web:accueil')), ('Alimentations', None)],
+            'url_create': 'nutritions_web:alimentation_create',
+            'url_update': 'nutritions_web:alimentation_update',
+            'url_delete': 'nutritions_web:alimentation_delete',
+            'url_detail': 'nutritions_web:alimentation_detail',
+            'url_import': 'nutritions_web:alimentation_import',
+            'url_export': 'nutritions_web:alimentation_export',
+            'breadcrumb_items': [('Nutrition', reverse('nutritions_web:accueil')), ('Alimentations', None)],
         })
         return ctx
 
 
 class AlimentationDetailView(LoginRequiredMixin, DetailView):
     model = Alimentation
-    template_name = 'nutrition/detail.html'
+    template_name = 'nutritions/detail.html'
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': f"Alimentation — {self.object.patient.nom_complet}",
-            'url_retour': reverse('nutrition_web:alimentation_liste'),
-            'url_update': 'nutrition_web:alimentation_update',
-            'url_delete': 'nutrition_web:alimentation_delete',
+            'url_retour': reverse('nutritions_web:alimentation_liste'),
+            'url_update': 'nutritions_web:alimentation_update',
+            'url_delete': 'nutritions_web:alimentation_delete',
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Alimentations', reverse('nutrition_web:alimentation_liste')),
+                ('Nutrition', reverse('nutritions_web:accueil')),
+                ('Alimentations', reverse('nutritions_web:alimentation_liste')),
                 (self.object.patient.nom_complet, None),
             ],
             'objet_type': 'alimentation',
@@ -261,7 +261,7 @@ class AlimentationDetailView(LoginRequiredMixin, DetailView):
 class AlimentationCreateView(LoginRequiredMixin, CreateView):
     model = Alimentation
     form_class = AlimentationForm
-    template_name = 'nutrition/alimentation_form.html'
+    template_name = 'nutritions/alimentation_form.html'
 
     def get_initial(self):
         init = super().get_initial()
@@ -277,16 +277,16 @@ class AlimentationCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         messages.success(self.request, 'Alimentation enregistrée.')
-        return reverse('nutrition_web:alimentation_detail', kwargs={'pk': self.object.pk})
+        return reverse('nutritions_web:alimentation_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': getattr(self, 'titre_page', None) or 'Nouvelle alimentation',
-            'url_retour': reverse('nutrition_web:alimentation_liste'),
+            'url_retour': reverse('nutritions_web:alimentation_liste'),
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Alimentations', reverse('nutrition_web:alimentation_liste')),
+                ('Nutrition', reverse('nutritions_web:accueil')),
+                ('Alimentations', reverse('nutritions_web:alimentation_liste')),
                 ('Nouveau', None),
             ],
         })
@@ -296,21 +296,21 @@ class AlimentationCreateView(LoginRequiredMixin, CreateView):
 class AlimentationUpdateView(LoginRequiredMixin, UpdateView):
     model = Alimentation
     form_class = AlimentationForm
-    template_name = 'nutrition/alimentation_form.html'
+    template_name = 'nutritions/alimentation_form.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Alimentation modifiée.')
-        return reverse('nutrition_web:alimentation_detail', kwargs={'pk': self.object.pk})
+        return reverse('nutritions_web:alimentation_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        url_detail = reverse('nutrition_web:alimentation_detail', args=[self.object.pk])
+        url_detail = reverse('nutritions_web:alimentation_detail', args=[self.object.pk])
         ctx.update({
             'titre': getattr(self, 'titre_page', None) or f'Modifier — {self.object.patient.nom_complet}',
             'url_retour': url_detail,
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Alimentations', reverse('nutrition_web:alimentation_liste')),
+                ('Nutrition', reverse('nutritions_web:accueil')),
+                ('Alimentations', reverse('nutritions_web:alimentation_liste')),
                 (self.object.patient.nom_complet, url_detail),
                 ('Modifier', None),
             ],
@@ -320,20 +320,20 @@ class AlimentationUpdateView(LoginRequiredMixin, UpdateView):
 
 class AlimentationDeleteView(LoginRequiredMixin, DeleteView):
     model = Alimentation
-    template_name = 'nutrition/confirm_delete.html'
+    template_name = 'nutritions/confirm_delete.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Alimentation supprimée.')
-        return reverse_lazy('nutrition_web:alimentation_liste')
+        return reverse_lazy('nutritions_web:alimentation_liste')
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': f'Supprimer — Alimentation de {self.object.patient.nom_complet}',
-            'url_retour': reverse('nutrition_web:alimentation_liste'),
+            'url_retour': reverse('nutritions_web:alimentation_liste'),
             'breadcrumb_items': [
-                ('Nutrition', reverse('nutrition_web:accueil')),
-                ('Alimentations', reverse('nutrition_web:alimentation_liste')),
+                ('Nutrition', reverse('nutritions_web:accueil')),
+                ('Alimentations', reverse('nutritions_web:alimentation_liste')),
                 ('Supprimer', None),
             ],
         })
@@ -363,7 +363,7 @@ def _vue_import(request, *, modele, form_class, titre, url_liste_name,
                         messages.success(request, f'{rapport.nb_valides} ligne(s) importée(s).')
                     else:
                         messages.warning(request, f'{rapport.nb_valides} importée(s), {rapport.nb_invalides} en erreur.')
-                return render(request, 'nutrition/import.html', {
+                return render(request, 'nutritions/import.html', {
                     'form': form, 'rapport': rapport, 'titre': titre,
                     'url_retour': reverse(url_liste_name),
                     'colonnes_exemple': colonnes_exemple,
@@ -375,7 +375,7 @@ def _vue_import(request, *, modele, form_class, titre, url_liste_name,
     else:
         form = ImportFileForm()
 
-    return render(request, 'nutrition/import.html', {
+    return render(request, 'nutritions/import.html', {
         'form': form, 'titre': titre,
         'url_retour': reverse(url_liste_name),
         'colonnes_exemple': colonnes_exemple, 'exemple_ligne': exemple_ligne,
@@ -409,7 +409,7 @@ def _vue_export(request, *, modele, modele_label, prefixe, url_liste_name):
             return resp
     else:
         form = ExportForm()
-    return render(request, 'nutrition/export.html', {
+    return render(request, 'nutritions/export.html', {
         'form': form,
         'titre': f'Exporter — {modele._meta.verbose_name_plural}',
         'url_retour': reverse(url_liste_name),
@@ -422,7 +422,7 @@ def _vue_export(request, *, modele, modele_label, prefixe, url_liste_name):
 def allaitement_import(request):
     return _vue_import(
         request, modele=Allaitement, form_class=AllaitementImportForm,
-        titre='Allaitements', url_liste_name='nutrition_web:allaitement_liste',
+        titre='Allaitements', url_liste_name='nutritions_web:allaitement_liste',
         modele_label='Allaitement', config_fk=FK_CONFIG['Allaitement'],
     )
 
@@ -430,14 +430,14 @@ def allaitement_import(request):
 @login_required
 def allaitement_export(request):
     return _vue_export(request, modele=Allaitement, modele_label='Allaitement',
-                       prefixe='allaitements', url_liste_name='nutrition_web:allaitement_liste')
+                       prefixe='allaitements', url_liste_name='nutritions_web:allaitement_liste')
 
 
 @login_required
 def alimentation_import(request):
     return _vue_import(
         request, modele=Alimentation, form_class=AlimentationImportForm,
-        titre='Alimentations', url_liste_name='nutrition_web:alimentation_liste',
+        titre='Alimentations', url_liste_name='nutritions_web:alimentation_liste',
         modele_label='Alimentation', config_fk=FK_CONFIG['Alimentation'],
     )
 
@@ -445,5 +445,5 @@ def alimentation_import(request):
 @login_required
 def alimentation_export(request):
     return _vue_export(request, modele=Alimentation, modele_label='Alimentation',
-                       prefixe='alimentations', url_liste_name='nutrition_web:alimentation_liste')
+                       prefixe='alimentations', url_liste_name='nutritions_web:alimentation_liste')
 
