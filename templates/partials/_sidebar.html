@@ -7,7 +7,7 @@
     <div class="nav-section">Principal</div>
     <a class="nav-link" href="/"><i class="bi bi-speedometer2"></i> Tableau de bord</a>
     <a class="nav-link" href="/patients/"><i class="bi bi-people"></i> Patients</a>
-    {% comment %} <a class="nav-link" href="{% url 'antecedents_web:accueil' %}">
+    <a class="nav-link" href="{% url 'antecedents_web:accueil' %}">
       <i class="bi bi-clipboard-pulse"></i> Antécédents
     </a>
     <a class="nav-link" href="{% url 'nutrition_web:accueil' %}">
@@ -25,23 +25,31 @@
        href="{% url 'developpement_web:accueil' %}">
       <i class="bi bi-activity"></i> Développement
     </a>
-    <a class="nav-link {% if '/parcours' in request.path %}active{% endif %}"
-       href="{% url 'parcours_web:accueil' %}">
-      <i class="bi bi-activity"></i> Parcours
+    <a class="nav-link {% if '/admission' in request.path %}active{% endif %}"
+       href="{% url 'admission_web:accueil' %}">
+      <i class="bi bi-activity"></i> Admissions
+    </a>
+    <a class="nav-link {% if '/hospitalisation' in request.path %}active{% endif %}"
+       href="{% url 'hospitalisation_web:accueil' %}">
+      <i class="bi bi-activity"></i> Hospitalisations
     </a>
     <a class="nav-link {% if '/diagnostics' in request.path %}active{% endif %}"
        href="{% url 'diagnostics_web:accueil' %}">
       <i class="bi bi-activity"></i> Diagnostics
     </a>
-    <a class="nav-link {% if '/actes' in request.path %}active{% endif %}"
-       href="{% url 'actes_web:accueil' %}">
-      <i class="bi bi-activity"></i> Actes
+    <a class="nav-link {% if '/traitements' in request.path %}active{% endif %}"
+       href="{% url 'traitements_web:accueil' %}">
+      <i class="bi bi-activity"></i> Traitements
+    </a>
+    <a class="nav-link {% if '/paracliniques' in request.path %}active{% endif %}"
+       href="{% url 'paracliniques_web:accueil' %}">
+      <i class="bi bi-activity"></i> Examens paracliniques
     </a>
     <a class="nav-link {% if '/consultations' in request.path %}active{% endif %}"
        href="{% url 'consultations_web:accueil' %}">
       <i class="bi bi-activity"></i> Consultations
     </a>
-     {% endcomment %}
+    
 
     <div class="nav-section">Référentiels</div>
     <a class="nav-link {% if '/geographie' in request.path %}active{% endif %}" href="{% url 'geographie_web:accueil' %}">

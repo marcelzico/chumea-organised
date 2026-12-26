@@ -239,7 +239,7 @@
 
   const isEdition = {% if object and object.pk %}true{% else %}false{% endif %};
   const episodeId = '{% if object %}{{ object.pk }}{% endif %}';
-  const audioUrl  = '{% if object %}{% url "parcours_web:atu_audio_upload" object.pk %}{% else %}{% endif %}';
+  const audioUrl  = '{% if object %}{% url "admission_web:atu_audio_upload" object.pk %}{% else %}{% endif %}';
 
   function setStatus(msg, cls) {
     status.textContent = msg;

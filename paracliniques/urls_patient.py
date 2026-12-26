@@ -11,7 +11,7 @@ app_name = 'paracliniques_web'
 
 urlpatterns = [
     # Page principale
-    path('<uuid:patient_pk>/actes/', v.patient_actes, name='patient_actes'),
+    path('<uuid:patient_pk>/actes/', v.patient_paracliniques, name='patient_actes'),
 
     # Prescription Examen Consultation
     path('<uuid:patient_pk>/actes/pec/nouveau/', v.PECCreateViewPatient.as_view(), name='pec_create'),

@@ -200,7 +200,7 @@
   {% if admissions %}
     <div class="list-group list-group-flush">
       {% for ad in admissions %}
-        <a href="{% url 'parcours_patient_web:admission_detail' patient.pk ad.pk %}"
+        <a href="{% url 'admission_patient_web:admission_detail' patient.pk ad.pk %}"
            class="list-group-item list-group-item-action">
           <div class="d-flex justify-content-between align-items-center">
             <div>
@@ -230,7 +230,7 @@
   </div>
   <div class="list-group list-group-flush">
     {% for d in deces %}
-      <a href="{% url 'parcours_patient_web:deces_detail' patient.pk d.pk %}"
+      <a href="{% url 'admission_patient_web:deces_detail' patient.pk d.pk %}"
          class="list-group-item list-group-item-action">
         <div class="d-flex justify-content-between align-items-center">
           <div>

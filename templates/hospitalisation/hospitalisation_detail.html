@@ -27,7 +27,7 @@
       <div class="card-body">
         <dl class="row mb-0">
           <dt class="col-sm-5">Patient</dt><dd class="col-sm-7">{{ object.patient.numero_patient }} — {{ object.patient.nom_complet }}</dd>
-          <dt class="col-sm-5">Admission</dt><dd class="col-sm-7"><a href="{% url 'parcours_web:admission_detail' object.admission.pk %}">{{ object.admission.numero_admission }}</a></dd>
+          <dt class="col-sm-5">Admission</dt><dd class="col-sm-7"><a href="{% url 'hospitalisation_web:admission_detail' object.admission.pk %}">{{ object.admission.numero_admission }}</a></dd>
           <dt class="col-sm-5">Service</dt><dd class="col-sm-7">{{ object.service.nom|default:"—" }}</dd>
           <dt class="col-sm-5">Chambre / unité</dt><dd class="col-sm-7">{{ object.chambre.numero|default:"—" }} / {{ object.unite|default:"—" }}</dd>
           <dt class="col-sm-5">Entrée</dt><dd class="col-sm-7">{{ object.date_heure_entree|date:"d/m/Y H:i" }}</dd>
@@ -62,7 +62,7 @@
               <div class="small text-muted">{{ a.date_heure_affectation|date:"d/m/Y H:i" }} → {{ a.date_heure_liberation|date:"d/m/Y H:i"|default:"…" }}</div>
             </div>
             {% if not a.date_heure_liberation %}
-              <form method="post" action="{% url 'parcours_web:affectation_liberer' a.pk %}">
+              <form method="post" action="{% url 'hospitalisation_web:affectation_liberer' a.pk %}">
                 {% csrf_token %}
                 <button class="btn btn-sm btn-outline-warning">Libérer</button>
               </form>

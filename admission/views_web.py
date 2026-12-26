@@ -37,7 +37,7 @@ from .models import (
 
 @login_required
 def accueil(request):
-    return render(request, 'parcours/accueil.html', {
+    return render(request, 'admission/accueil.html', {
         'titre': 'Parcours patient',
         'breadcrumb': [('Parcours', None)],
         'stats': {
@@ -45,15 +45,6 @@ def accueil(request):
             'episodes_atu_ouverts': EpisodeATU.objects.filter(statut_episode='en_cours').count(),
             'admissions': Admission.objects.count(),
             'admissions_validees': Admission.objects.filter(statut='valide').count(),
-            'hospitalisations_actives': Hospitalisation.objects.filter(
-                date_heure_sortie__isnull=True
-            ).count(),
-            'lits_total': Lit.objects.count(),
-            'lits_disponibles': Lit.objects.filter(
-                hospitalisations__date_heure_sortie__isnull=True
-            ).distinct().count(),
-            'sorties': Sortie.objects.count(),
-            'deces': Deces.objects.count(),
         },
     })
 
@@ -64,7 +55,7 @@ def accueil(request):
 
 class EpisodeATUListView(LoginRequiredMixin, ListView):
     model = EpisodeATU
-    template_name = 'parcours/atu_liste.html'
+    template_name = 'admission/atu_liste.html'
     paginate_by = 25
     ordering = ('-date_heure_arrivee',)
 
@@ -90,13 +81,13 @@ class EpisodeATUListView(LoginRequiredMixin, ListView):
             'q': self.request.GET.get('q', ''),
             'statut_filtre': self.request.GET.get('statut', ''),
             'titre': 'Épisodes ATU',
-            'url_create': 'parcours_web:atu_create',
-            'url_update': 'parcours_web:atu_update',
-            'url_delete': 'parcours_web:atu_delete',
-            'url_detail': 'parcours_web:atu_detail',
-            'url_import': 'parcours_web:atu_import',
-            'url_export': 'parcours_web:atu_export',
-            'breadcrumb': [('Parcours', reverse('parcours_web:accueil')),
+            'url_create': 'admission_web:atu_create',
+            'url_update': 'admission_web:atu_update',
+            'url_delete': 'admission_web:atu_delete',
+            'url_detail': 'admission_web:atu_detail',
+            'url_import': 'admission_web:atu_import',
+            'url_export': 'admission_web:atu_export',
+            'breadcrumb': [('Admission', reverse('admission_web:accueil')),
                            ('ATU', None)],
         })
         return ctx
@@ -105,17 +96,17 @@ class EpisodeATUListView(LoginRequiredMixin, ListView):
 class EpisodeATUCreateView(LoginRequiredMixin, CreateView):
     model = EpisodeATU
     form_class = EpisodeATUForm
-    template_name = 'parcours/atu_form.html'
+    template_name = 'admission/atu_form.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Épisode ATU créé.')
-        return reverse_lazy('parcours_web:atu_detail', kwargs={'pk': self.object.pk})
+        return reverse_lazy('admission_web:atu_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx['titre'] = 'Nouvel épisode ATU'
-        ctx['url_retour'] = reverse('parcours_web:atu_liste')
-        ctx['breadcrumb'] = [('ATU', reverse('parcours_web:atu_liste')), ('Nouveau', None)]
+        ctx['url_retour'] = reverse('admission_web:atu_liste')
+        ctx['breadcrumb'] = [('ATU', reverse('admission_web:atu_liste')), ('Nouveau', None)]
         return ctx
 
     def form_valid(self, form):
@@ -126,19 +117,19 @@ class EpisodeATUCreateView(LoginRequiredMixin, CreateView):
 class EpisodeATUUpdateView(LoginRequiredMixin, UpdateView):
     model = EpisodeATU
     form_class = EpisodeATUForm
-    template_name = 'parcours/atu_form.html'
+    template_name = 'admission/atu_form.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Épisode ATU modifié.')
-        return reverse_lazy('parcours_web:atu_detail', kwargs={'pk': self.object.pk})
+        return reverse_lazy('admission_web:atu_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        url_detail = reverse('parcours_web:atu_detail', args=[self.object.pk])
+        url_detail = reverse('admission_web:atu_detail', args=[self.object.pk])
         ctx['titre'] = f'Modifier — ATU {self.object}'
         ctx['url_retour'] = url_detail
         ctx['breadcrumb'] = [
-            ('ATU', reverse('parcours_web:atu_liste')),
+            ('ATU', reverse('admission_web:atu_liste')),
             (str(self.object), url_detail),
             ('Modifier', None),
         ]
@@ -147,16 +138,16 @@ class EpisodeATUUpdateView(LoginRequiredMixin, UpdateView):
 
 class EpisodeATUDeleteView(LoginRequiredMixin, DeleteView):
     model = EpisodeATU
-    template_name = 'parcours/confirm_delete.html'
+    template_name = 'admission/confirm_delete.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Épisode ATU supprimé.')
-        return reverse_lazy('parcours_web:atu_liste')
+        return reverse_lazy('admission_web:atu_liste')
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx['titre'] = f'Supprimer — ATU {self.object}'
-        ctx['url_retour'] = reverse('parcours_web:atu_liste')
+        ctx['url_retour'] = reverse('admission_web:atu_liste')
         return ctx
 
     def form_valid(self, form):
@@ -166,22 +157,22 @@ class EpisodeATUDeleteView(LoginRequiredMixin, DeleteView):
 
 class EpisodeATUDetailView(LoginRequiredMixin, DetailView):
     model = EpisodeATU
-    template_name = 'parcours/atu_detail.html'
+    template_name = 'admission/atu_detail.html'
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': f"ATU — {self.object}",
-            'url_retour': reverse('parcours_web:atu_liste'),
-            'url_update': 'parcours_web:atu_update',
-            'url_delete': 'parcours_web:atu_delete',
+            'url_retour': reverse('admission_web:atu_liste'),
+            'url_update': 'admission_web:atu_update',
+            'url_delete': 'admission_web:atu_delete',
             'admissions': self.object.admissions.order_by('-date_heure_admission'),
             'deces': self.object.deces.order_by('-date_heure_deces'),
             'peut_clore': self.object.statut_episode == 'en_cours',
-            'url_clore': 'parcours_web:atu_clore',
-            'url_admission_create': 'parcours_web:admission_create',
-            'url_deces_create': 'parcours_web:deces_create',
-            'url_audio_upload': 'parcours_web:atu_audio_upload',
+            'url_clore': 'admission_web:atu_clore',
+            'url_admission_create': 'admission_web:admission_create',
+            'url_deces_create': 'admission_web:deces_create',
+            'url_audio_upload': 'admission_web:atu_audio_upload',
         })
         return ctx
 
@@ -190,11 +181,11 @@ class EpisodeATUDetailView(LoginRequiredMixin, DetailView):
 def atu_clore(request, pk):
     """POST — clôt un épisode ATU."""
     if request.method != 'POST':
-        return redirect('parcours_web:atu_detail', pk=pk)
+        return redirect('admission_web:atu_detail', pk=pk)
     episode = get_object_or_404(EpisodeATU, pk=pk)
     episode.clore()
     messages.success(request, 'Épisode ATU clôturé.')
-    return redirect('parcours_web:atu_detail', pk=pk)
+    return redirect('admission_web:atu_detail', pk=pk)
 
 
 @login_required
@@ -220,7 +211,7 @@ def atu_audio_upload(request, pk):
 
 class AdmissionListView(LoginRequiredMixin, ListView):
     model = Admission
-    template_name = 'parcours/admission_liste.html'
+    template_name = 'admission/admission_liste.html'
     paginate_by = 25
     ordering = ('-date_heure_admission',)
 
@@ -246,14 +237,14 @@ class AdmissionListView(LoginRequiredMixin, ListView):
             'q': self.request.GET.get('q', ''),
             'statut_filtre': self.request.GET.get('statut', ''),
             'titre': 'Admissions',
-            'url_create': 'parcours_web:admission_create',
-            'url_update': 'parcours_web:admission_update',
-            'url_delete': 'parcours_web:admission_delete',
-            'url_detail': 'parcours_web:admission_detail',
-            'url_import': 'parcours_web:admission_import',
-            'url_export': 'parcours_web:admission_export',
+            'url_create': 'admission_web:admission_create',
+            'url_update': 'admission_web:admission_update',
+            'url_delete': 'admission_web:admission_delete',
+            'url_detail': 'admission_web:admission_detail',
+            'url_import': 'admission_web:admission_import',
+            'url_export': 'admission_web:admission_export',
             'breadcrumb': [
-                ('Parcours', reverse('parcours_web:accueil')),
+                ('Parcours', reverse('admission_web:accueil')),
                 ('Admissions', None),
             ],
         })
@@ -263,7 +254,7 @@ class AdmissionListView(LoginRequiredMixin, ListView):
 class AdmissionCreateView(LoginRequiredMixin, CreateView):
     model = Admission
     form_class = AdmissionForm
-    template_name = 'parcours/admission_form.html'
+    template_name = 'admission/admission_form.html'
 
     def get_initial(self):
         initial = super().get_initial()
@@ -273,7 +264,7 @@ class AdmissionCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         messages.success(self.request, 'Admission créée.')
-        return reverse('parcours_web:admission_detail', kwargs={'pk': self.object.pk})
+        return reverse('admission_web:admission_detail', kwargs={'pk': self.object.pk})
 
     def form_valid(self, form):
         form.instance.id_utilisateur_enregistreur = self.request.user
@@ -282,9 +273,9 @@ class AdmissionCreateView(LoginRequiredMixin, CreateView):
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx['titre'] = 'Nouvelle admission'
-        ctx['url_retour'] = reverse('parcours_web:admission_liste')
+        ctx['url_retour'] = reverse('admission_web:admission_liste')
         ctx['breadcrumb'] = [
-            ('Admissions', reverse('parcours_web:admission_liste')),
+            ('Admissions', reverse('admission_web:admission_liste')),
             ('Nouvelle', None),
         ]
         return ctx
@@ -293,19 +284,19 @@ class AdmissionCreateView(LoginRequiredMixin, CreateView):
 class AdmissionUpdateView(LoginRequiredMixin, UpdateView):
     model = Admission
     form_class = AdmissionForm
-    template_name = 'parcours/admission_form.html'
+    template_name = 'admission/admission_form.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Admission modifiée.')
-        return reverse('parcours_web:admission_detail', kwargs={'pk': self.object.pk})
+        return reverse('admission_web:admission_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        url_detail = reverse('parcours_web:admission_detail', args=[self.object.pk])
+        url_detail = reverse('admission_web:admission_detail', args=[self.object.pk])
         ctx['titre'] = f"Modifier — {self.object.numero_admission}"
         ctx['url_retour'] = url_detail
         ctx['breadcrumb'] = [
-            ('Admissions', reverse('parcours_web:admission_liste')),
+            ('Admissions', reverse('admission_web:admission_liste')),
             (self.object.numero_admission, url_detail),
             ('Modifier', None),
         ]
@@ -314,11 +305,11 @@ class AdmissionUpdateView(LoginRequiredMixin, UpdateView):
 
 class AdmissionDeleteView(LoginRequiredMixin, DeleteView):
     model = Admission
-    template_name = 'parcours/confirm_delete.html'
+    template_name = 'admission/confirm_delete.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Admission supprimée.')
-        return reverse_lazy('parcours_web:admission_liste')
+        return reverse_lazy('admission_web:admission_liste')
 
     def form_valid(self, form):
         self.object.delete()
@@ -327,21 +318,21 @@ class AdmissionDeleteView(LoginRequiredMixin, DeleteView):
 
 class AdmissionDetailView(LoginRequiredMixin, DetailView):
     model = Admission
-    template_name = 'parcours/admission_detail.html'
+    template_name = 'admission/admission_detail.html'
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': f"Admission {self.object.numero_admission}",
-            'url_retour': reverse('parcours_web:admission_liste'),
-            'url_update': 'parcours_web:admission_update',
-            'url_delete': 'parcours_web:admission_delete',
+            'url_retour': reverse('admission_web:admission_liste'),
+            'url_update': 'admission_web:admission_update',
+            'url_delete': 'admission_web:admission_delete',
             'hospitalisations': self.object.hospitalisations.order_by('-date_heure_entree'),
             'sorties': self.object.sorties.order_by('-date_heure'),
             'peut_valider': self.object.statut != 'valide',
-            'url_valider': 'parcours_web:admission_valider',
-            'url_hospitalisation_create': 'parcours_web:hospitalisation_create',
-            'url_sortie_create': 'parcours_web:sortie_create',
+            'url_valider': 'admission_web:admission_valider',
+            'url_hospitalisation_create': 'admission_web:hospitalisation_create',
+            'url_sortie_create': 'admission_web:sortie_create',
         })
         return ctx
 
@@ -349,11 +340,11 @@ class AdmissionDetailView(LoginRequiredMixin, DetailView):
 @login_required
 def admission_valider(request, pk):
     if request.method != 'POST':
-        return redirect('parcours_web:admission_detail', pk=pk)
+        return redirect('admission_web:admission_detail', pk=pk)
     admission = get_object_or_404(Admission, pk=pk)
     admission.valider(utilisateur=request.user)
     messages.success(request, 'Admission validée.')
-    return redirect('parcours_web:admission_detail', pk=pk)
+    return redirect('admission_web:admission_detail', pk=pk)
 
 
 
@@ -390,13 +381,13 @@ def _vue_import(request, *, modele, form_class, titre, url_liste_name,
                             request,
                             f'{rapport.nb_valides} importée(s), {rapport.nb_invalides} en erreur.',
                         )
-                return render(request, 'parcours/import.html',
+                return render(request, 'admission/import.html',
                               {**ctx_commun, 'form': form, 'rapport': rapport})
             except Exception as e:
                 messages.error(request, f'Erreur lors de la lecture du fichier : {e}')
     else:
         form = ImportFileForm()
-    return render(request, 'parcours/import.html', {**ctx_commun, 'form': form})
+    return render(request, 'admission/import.html', {**ctx_commun, 'form': form})
 
 
 def _vue_export(request, *, modele, modele_label, prefixe, url_liste_name):
@@ -425,7 +416,7 @@ def _vue_export(request, *, modele, modele_label, prefixe, url_liste_name):
             return resp
     else:
         form = ExportForm()
-    return render(request, 'parcours/export.html', {
+    return render(request, 'admission/export.html', {
         'form': form,
         'titre': f'Exporter — {modele._meta.verbose_name_plural}',
         'url_retour': url_liste_name,
@@ -440,7 +431,7 @@ def _vue_export(request, *, modele, modele_label, prefixe, url_liste_name):
 def atu_import(request):
     return _vue_import(
         request, modele=EpisodeATU, form_class=EpisodeATUImportForm,
-        titre='Épisodes ATU', url_liste_name='parcours_web:atu_liste',
+        titre='Épisodes ATU', url_liste_name='admission_web:atu_liste',
         modele_label='EpisodeATU', config_fk=FK_CONFIG['EpisodeATU'],
     )
 
@@ -448,14 +439,14 @@ def atu_import(request):
 @login_required
 def atu_export(request):
     return _vue_export(request, modele=EpisodeATU, modele_label='EpisodeATU',
-                       prefixe='atu', url_liste_name='parcours_web:atu_liste')
+                       prefixe='atu', url_liste_name='admission_web:atu_liste')
 
 
 @login_required
 def admission_import(request):
     return _vue_import(
         request, modele=Admission, form_class=AdmissionImportForm,
-        titre='Admissions', url_liste_name='parcours_web:admission_liste',
+        titre='Admissions', url_liste_name='admission_web:admission_liste',
         modele_label='Admission', config_fk=FK_CONFIG['Admission'],
     )
 
@@ -464,6 +455,6 @@ def admission_import(request):
 def admission_export(request):
     return _vue_export(request, modele=Admission, modele_label='Admission',
                        prefixe='admissions',
-                       url_liste_name='parcours_web:admission_liste')
+                       url_liste_name='admission_web:admission_liste')
 
 

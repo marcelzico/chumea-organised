@@ -39,7 +39,7 @@
           </dd>
           <dt class="col-sm-5">Admission</dt>
           <dd class="col-sm-7">
-            <a href="{% url 'parcours_patient_web:admission_detail' patient.pk object.admission.pk %}">
+            <a href="{% url 'hospitalisation_patient_web:admission_detail' patient.pk object.admission.pk %}">
               {{ object.admission.numero_admission }}
             </a>
           </dd>
@@ -116,7 +116,7 @@
   {% if sorties %}
     <div class="list-group list-group-flush">
       {% for s in sorties %}
-        <a href="{% url 'parcours_patient_web:sortie_detail' patient.pk s.pk %}"
+        <a href="{% url 'hospitalisation_patient_web:sortie_detail' patient.pk s.pk %}"
            class="list-group-item list-group-item-action">
           <div class="d-flex justify-content-between align-items-center">
             <div class="fw-semibold">{{ s.get_type_sortie_display }}</div>
@@ -138,7 +138,7 @@
   </div>
   <div class="list-group list-group-flush">
     {% for d in deces %}
-      <a href="{% url 'parcours_patient_web:deces_detail' patient.pk d.pk %}"
+      <a href="{% url 'hospitalisation_patient_web:deces_detail' patient.pk d.pk %}"
          class="list-group-item list-group-item-action">
         <div class="d-flex justify-content-between align-items-center">
           <div class="fw-semibold">{{ d.cause_directe|truncatechars:80 }}</div>

@@ -8,7 +8,7 @@ from django import forms
 from django.core.exceptions import ValidationError
 
 from core.forms import BootstrapFormMixin, make_inline_formset
-from referentiels.models import Service
+from etablissements.models import Service
 from consultations.models import Visite
 from admission.models import Admission, EpisodeATU
 from hospitalisation.models import Hospitalisation

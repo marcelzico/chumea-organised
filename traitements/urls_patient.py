@@ -11,7 +11,7 @@ app_name = 'traitements_patient_web'
 
 urlpatterns = [
     # Page principale
-    path('<uuid:patient_pk>/actes/', v.patient_actes, name='patient_actes'),
+    path('<uuid:patient_pk>/actes/', v.patient_traitements, name='patient_actes'),
 
     # Prescription Traitement
     path('<uuid:patient_pk>/actes/pt/nouveau/', v.PTCreateViewPatient.as_view(), name='pt_create'),
@@ -21,6 +21,6 @@ urlpatterns = [
 
     # Suivi de traitement
     path('<uuid:patient_pk>/actes/suivi/<uuid:pk>/editer/',
-         v.SuiviTraitementUpdateViewPatient.as_view(), name='suivi_update'),
+        v.SuiviTraitementUpdateViewPatient.as_view(), name='suivi_update'),
 ]
 

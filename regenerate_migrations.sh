@@ -53,8 +53,6 @@ done
 echo "==> Application des migrations..."
 python manage.py migrate
 
-echo "==> Chargement des fixtures géographiques..."
-python manage.py loaddata geographie/fixtures/demo_geographie.json || true
 
 echo "==> Création du superutilisateur (interactif)..."
 python manage.py createsuperuser || true

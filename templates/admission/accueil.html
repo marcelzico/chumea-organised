@@ -27,28 +27,10 @@
       </div>
     </div>
   </div>
-  <div class="col-6 col-md-3">
-    <div class="card border-warning h-100">
-      <div class="card-body text-center">
-        <div class="display-6 text-warning">{{ stats.hospitalisations_actives }}</div>
-        <div class="text-muted small">Hospitalisations actives</div>
-        <div class="small text-muted">/ {{ stats.lits_total }} lits</div>
-      </div>
-    </div>
-  </div>
-  <div class="col-6 col-md-3">
-    <div class="card border-success h-100">
-      <div class="card-body text-center">
-        <div class="display-6 text-success">{{ stats.sorties }}</div>
-        <div class="text-muted small">Sorties</div>
-      </div>
-    </div>
-  </div>
-</div>
 
 <div class="row g-3">
   <div class="col-md-3">
-    <a href="{% url 'parcours_web:atu_liste' %}" class="text-decoration-none">
+    <a href="{% url 'admission_web:atu_liste' %}" class="text-decoration-none">
       <div class="card h-100 shadow-sm card-hover">
         <div class="card-body text-center">
           <i class="bi bi-clock-history display-5 text-primary"></i>
@@ -59,7 +41,7 @@
     </a>
   </div>
   <div class="col-md-3">
-    <a href="{% url 'parcours_web:admission_liste' %}" class="text-decoration-none">
+    <a href="{% url 'admission_web:admission_liste' %}" class="text-decoration-none">
       <div class="card h-100 shadow-sm card-hover">
         <div class="card-body text-center">
           <i class="bi bi-clipboard-check display-5 text-info"></i>
@@ -69,38 +51,7 @@
       </div>
     </a>
   </div>
-  <div class="col-md-3">
-    <a href="{% url 'parcours_web:hospitalisation_liste' %}" class="text-decoration-none">
-      <div class="card h-100 shadow-sm card-hover">
-        <div class="card-body text-center">
-          <i class="bi bi-hospital display-5 text-warning"></i>
-          <h5 class="mt-2 mb-1">Hospitalisations</h5>
-          <div class="text-muted small">Séjours, mouvements, étapes</div>
-        </div>
-      </div>
-    </a>
-  </div>
-  <div class="col-md-3">
-    <a href="{% url 'parcours_web:lit_liste' %}" class="text-decoration-none">
-      <div class="card h-100 shadow-sm card-hover">
-        <div class="card-body text-center">
-          <i class="bi bi-bed display-5 text-success"></i>
-          <h5 class="mt-2 mb-1">Lits</h5>
-          <div class="text-muted small">{{ stats.lits_disponibles }} disponibles</div>
-        </div>
-      </div>
-    </a>
-  </div>
 
-  <div class="col-6 col-md-2">
-    <div class="card border-danger h-100">
-      <div class="card-body text-center">
-        <div class="display-6 text-danger">{{ stats.deces }}</div>
-        <div class="text-muted small">Décès</div>
-      </div>
-    </div>
-  </div>
-</div>
 {% endblock %}
 
 {% block extra_css %}

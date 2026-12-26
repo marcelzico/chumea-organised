@@ -24,23 +24,23 @@
 {# ─── Actions rapides ─── #}
 <div class="card mb-3">
   <div class="card-body d-flex flex-wrap gap-2">
-    <a href="{% url 'parcours_patient_web:atu_create' patient.pk %}"
+    <a href="{% url 'admission_patient_web:atu_create' patient.pk %}"
        class="btn btn-success">
       <i class="bi bi-plus-lg me-1"></i>Nouvel épisode ATU
     </a>
-    <a href="{% url 'parcours_patient_web:admission_create' patient.pk %}"
+    <a href="{% url 'admission_patient_web:admission_create' patient.pk %}"
        class="btn btn-outline-success">
       <i class="bi bi-clipboard-check me-1"></i>Nouvelle admission
     </a>
-    <a href="{% url 'parcours_patient_web:hospitalisation_create' patient.pk %}"
+    <a href="{% url 'admission_patient_web:hospitalisation_create' patient.pk %}"
        class="btn btn-outline-warning">
       <i class="bi bi-hospital me-1"></i>Nouvelle hospitalisation
     </a>
-    <a href="{% url 'parcours_patient_web:sortie_create' patient.pk %}"
+    <a href="{% url 'admission_patient_web:sortie_create' patient.pk %}"
        class="btn btn-outline-info">
       <i class="bi bi-box-arrow-right me-1"></i>Nouvelle sortie
     </a>
-    <a href="{% url 'parcours_patient_web:deces_create' patient.pk %}"
+    <a href="{% url 'admission_patient_web:deces_create' patient.pk %}"
        class="btn btn-outline-danger">
       <i class="bi bi-heart-pulse me-1"></i>Enregistrer un décès
     </a>
@@ -103,7 +103,7 @@
 <div class="card mb-3">
   <div class="card-header d-flex justify-content-between align-items-center">
     <strong>Épisodes ATU ({{ episodes|length }})</strong>
-    <a href="{% url 'parcours_patient_web:atu_create' patient.pk %}"
+    <a href="{% url 'admission_patient_web:atu_create' patient.pk %}"
        class="btn btn-sm btn-outline-success">
       <i class="bi bi-plus-lg me-1"></i>Nouveau
     </a>
@@ -111,7 +111,7 @@
   {% if episodes %}
     <div class="list-group list-group-flush">
       {% for ep in episodes %}
-        <a href="{% url 'parcours_patient_web:atu_detail' patient.pk ep.pk %}"
+        <a href="{% url 'admission_patient_web:atu_detail' patient.pk ep.pk %}"
            class="list-group-item list-group-item-action">
           <div class="d-flex justify-content-between align-items-center">
             <div>
@@ -142,7 +142,7 @@
 <div class="card mb-3">
   <div class="card-header d-flex justify-content-between align-items-center">
     <strong>Admissions ({{ admissions|length }})</strong>
-    <a href="{% url 'parcours_patient_web:admission_create' patient.pk %}"
+    <a href="{% url 'admission_patient_web:admission_create' patient.pk %}"
        class="btn btn-sm btn-outline-success">
       <i class="bi bi-plus-lg me-1"></i>Nouvelle
     </a>
@@ -164,7 +164,7 @@
           {% for ad in admissions %}
           <tr>
             <td>
-              <a href="{% url 'parcours_patient_web:admission_detail' patient.pk ad.pk %}"
+              <a href="{% url 'admission_patient_web:admission_detail' patient.pk ad.pk %}"
                  class="fw-semibold text-decoration-none">
                 {{ ad.numero_admission }}
               </a>
@@ -179,7 +179,7 @@
               {% else %}<span class="badge bg-danger">{{ ad.get_statut_display }}</span>{% endif %}
             </td>
             <td class="text-end">
-              <a href="{% url 'parcours_patient_web:admission_update' patient.pk ad.pk %}"
+              <a href="{% url 'admission_patient_web:admission_update' patient.pk ad.pk %}"
                  class="btn btn-sm btn-outline-secondary">
                 <i class="bi bi-pencil"></i>
               </a>
@@ -198,7 +198,7 @@
 <div class="card mb-3">
   <div class="card-header d-flex justify-content-between align-items-center">
     <strong>Hospitalisations ({{ hospitalisations|length }})</strong>
-    <a href="{% url 'parcours_patient_web:hospitalisation_create' patient.pk %}"
+    <a href="{% url 'admission_patient_web:hospitalisation_create' patient.pk %}"
        class="btn btn-sm btn-outline-warning">
       <i class="bi bi-plus-lg me-1"></i>Nouvelle
     </a>
@@ -206,7 +206,7 @@
   {% if hospitalisations %}
     <div class="list-group list-group-flush">
       {% for h in hospitalisations %}
-        <a href="{% url 'parcours_patient_web:hospitalisation_detail' patient.pk h.pk %}"
+        <a href="{% url 'admission_patient_web:hospitalisation_detail' patient.pk h.pk %}"
            class="list-group-item list-group-item-action">
           <div class="d-flex justify-content-between align-items-center">
             <div>
@@ -244,7 +244,7 @@
   <div class="card-header"><strong>Sorties ({{ sorties|length }})</strong></div>
   <div class="list-group list-group-flush">
     {% for s in sorties %}
-      <a href="{% url 'parcours_patient_web:sortie_detail' patient.pk s.pk %}"
+      <a href="{% url 'admission_patient_web:sortie_detail' patient.pk s.pk %}"
          class="list-group-item list-group-item-action">
         <div class="d-flex justify-content-between align-items-center">
           <div>
@@ -271,7 +271,7 @@
   </div>
   <div class="list-group list-group-flush">
     {% for d in deces %}
-      <a href="{% url 'parcours_patient_web:deces_detail' patient.pk d.pk %}"
+      <a href="{% url 'admission_patient_web:deces_detail' patient.pk d.pk %}"
          class="list-group-item list-group-item-action">
         <div class="d-flex justify-content-between align-items-center">
           <div>

@@ -38,7 +38,7 @@ from admission.models import Admission
 
 @login_required
 def accueil(request):
-    return render(request, 'parcours/accueil.html', {
+    return render(request, 'hospitalisation/accueil.html', {
         'titre': 'Parcours patient',
         'breadcrumb': [('Parcours', None)],
         'stats': {
@@ -57,7 +57,7 @@ def accueil(request):
 
 class HospitalisationListView(LoginRequiredMixin, ListView):
     model = Hospitalisation
-    template_name = 'parcours/hospitalisation_liste.html'
+    template_name = 'hospitalisation/hospitalisation_liste.html'
     paginate_by = 25
     ordering = ('-date_heure_entree',)
 
@@ -84,14 +84,14 @@ class HospitalisationListView(LoginRequiredMixin, ListView):
             'q': self.request.GET.get('q', ''),
             'actif_filtre': self.request.GET.get('actif', ''),
             'titre': 'Hospitalisations',
-            'url_create': 'parcours_web:hospitalisation_create',
-            'url_update': 'parcours_web:hospitalisation_update',
-            'url_delete': 'parcours_web:hospitalisation_delete',
-            'url_detail': 'parcours_web:hospitalisation_detail',
-            'url_import': 'parcours_web:hospitalisation_import',
-            'url_export': 'parcours_web:hospitalisation_export',
+            'url_create': 'hospitalisation_web:hospitalisation_create',
+            'url_update': 'hospitalisation_web:hospitalisation_update',
+            'url_delete': 'hospitalisation_web:hospitalisation_delete',
+            'url_detail': 'hospitalisation_web:hospitalisation_detail',
+            'url_import': 'hospitalisation_web:hospitalisation_import',
+            'url_export': 'hospitalisation_web:hospitalisation_export',
             'breadcrumb': [
-                ('Parcours', reverse('parcours_web:accueil')),
+                ('Parcours', reverse('hospitalisation_web:accueil')),
                 ('Hospitalisations', None),
             ],
         })
@@ -101,7 +101,7 @@ class HospitalisationListView(LoginRequiredMixin, ListView):
 class HospitalisationCreateView(LoginRequiredMixin, CreateView):
     model = Hospitalisation
     form_class = HospitalisationForm
-    template_name = 'parcours/hospitalisation_form.html'
+    template_name = 'hospitalisation/hospitalisation_form.html'
 
     def get_initial(self):
         initial = super().get_initial()
@@ -113,7 +113,7 @@ class HospitalisationCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         messages.success(self.request, 'Hospitalisation créée.')
-        return reverse('parcours_web:hospitalisation_detail', kwargs={'pk': self.object.pk})
+        return reverse('hospitalisation_web:hospitalisation_detail', kwargs={'pk': self.object.pk})
 
     def form_valid(self, form):
         form.instance.id_utilisateur_validateur = self.request.user
@@ -123,20 +123,20 @@ class HospitalisationCreateView(LoginRequiredMixin, CreateView):
 class HospitalisationUpdateView(LoginRequiredMixin, UpdateView):
     model = Hospitalisation
     form_class = HospitalisationForm
-    template_name = 'parcours/hospitalisation_form.html'
+    template_name = 'hospitalisation/hospitalisation_form.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Hospitalisation modifiée.')
-        return reverse('parcours_web:hospitalisation_detail', kwargs={'pk': self.object.pk})
+        return reverse('hospitalisation_web:hospitalisation_detail', kwargs={'pk': self.object.pk})
 
 
 class HospitalisationDeleteView(LoginRequiredMixin, DeleteView):
     model = Hospitalisation
-    template_name = 'parcours/confirm_delete.html'
+    template_name = 'hospitalisation/confirm_delete.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Hospitalisation supprimée.')
-        return reverse_lazy('parcours_web:hospitalisation_liste')
+        return reverse_lazy('hospitalisation_web:hospitalisation_liste')
 
     def form_valid(self, form):
         self.object.delete()
@@ -145,23 +145,23 @@ class HospitalisationDeleteView(LoginRequiredMixin, DeleteView):
 
 class HospitalisationDetailView(LoginRequiredMixin, DetailView):
     model = Hospitalisation
-    template_name = 'parcours/hospitalisation_detail.html'
+    template_name = 'hospitalisation/hospitalisation_detail.html'
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx.update({
             'titre': f"Hospitalisation — {self.object.patient.nom_complet}",
-            'url_retour': reverse('parcours_web:hospitalisation_liste'),
-            'url_update': 'parcours_web:hospitalisation_update',
-            'url_delete': 'parcours_web:hospitalisation_delete',
+            'url_retour': reverse('hospitalisation_web:hospitalisation_liste'),
+            'url_update': 'hospitalisation_web:hospitalisation_update',
+            'url_delete': 'hospitalisation_web:hospitalisation_delete',
             'mouvements': self.object.mouvements.order_by('-date_heure'),
             'sorties': self.object.sorties.order_by('-date_heure'),
             'deces': self.object.deces.order_by('-date_heure_deces'),
             'est_active': self.object.est_active(),
-            'url_sortir': 'parcours_web:hospitalisation_sortir',
-            'url_mouvement_create': 'parcours_web:mouvement_create',
-            'url_sortie_create': 'parcours_web:sortie_create',
-            'url_deces_create': 'parcours_web:deces_create',
+            'url_sortir': 'hospitalisation_web:hospitalisation_sortir',
+            'url_mouvement_create': 'hospitalisation_web:mouvement_create',
+            'url_sortie_create': 'hospitalisation_web:sortie_create',
+            'url_deces_create': 'hospitalisation_web:deces_create',
         })
         return ctx
 
@@ -169,11 +169,11 @@ class HospitalisationDetailView(LoginRequiredMixin, DetailView):
 @login_required
 def hospitalisation_sortir(request, pk):
     if request.method != 'POST':
-        return redirect('parcours_web:hospitalisation_detail', pk=pk)
+        return redirect('hospitalisation_web:hospitalisation_detail', pk=pk)
     hosp = get_object_or_404(Hospitalisation, pk=pk)
     hosp.sortir(utilisateur=request.user)
     messages.success(request, 'Hospitalisation clôturée. Lit libéré.')
-    return redirect('parcours_web:hospitalisation_detail', pk=pk)
+    return redirect('hospitalisation_web:hospitalisation_detail', pk=pk)
 
 
 # ╔════════════════════════════════════════════════════════════╗
@@ -183,7 +183,7 @@ def hospitalisation_sortir(request, pk):
 class SortieCreateView(LoginRequiredMixin, CreateView):
     model = Sortie
     form_class = SortieForm
-    template_name = 'parcours/sortie_form.html'
+    template_name = 'hospitalisation/sortie_form.html'
 
     def get_initial(self):
         initial = super().get_initial()
@@ -199,32 +199,32 @@ class SortieCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         messages.success(self.request, 'Sortie enregistrée.')
-        return reverse('parcours_web:sortie_detail', kwargs={'pk': self.object.pk})
+        return reverse('hospitalisation_web:sortie_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx['titre'] = 'Nouvelle sortie'
-        ctx['url_retour'] = reverse('parcours_web:hospitalisation_liste')
+        ctx['url_retour'] = reverse('hospitalisation_web:hospitalisation_liste')
         return ctx
 
 
 class SortieUpdateView(LoginRequiredMixin, UpdateView):
     model = Sortie
     form_class = SortieForm
-    template_name = 'parcours/sortie_form.html'
+    template_name = 'hospitalisation/sortie_form.html'
 
     def get_success_url(self):
-        return reverse('parcours_web:sortie_detail', kwargs={'pk': self.object.pk})
+        return reverse('hospitalisation_web:sortie_detail', kwargs={'pk': self.object.pk})
 
 
 class SortieDetailView(LoginRequiredMixin, DetailView):
     model = Sortie
-    template_name = 'parcours/sortie_detail.html'
+    template_name = 'hospitalisation/sortie_detail.html'
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx['titre'] = f"Sortie — {self.object.patient.nom_complet}"
-        ctx['url_retour'] = reverse('parcours_web:hospitalisation_liste')
+        ctx['url_retour'] = reverse('hospitalisation_web:hospitalisation_liste')
         return ctx
 
 
@@ -234,7 +234,7 @@ class SortieDetailView(LoginRequiredMixin, DetailView):
 
 class DecesListView(LoginRequiredMixin, ListView):
     model = Deces
-    template_name = 'parcours/deces_liste.html'
+    template_name = 'hospitalisation/deces_liste.html'
     paginate_by = 25
     ordering = ('-date_heure_deces',)
 
@@ -255,14 +255,14 @@ class DecesListView(LoginRequiredMixin, ListView):
             'form_recherche': SearchForm(self.request.GET or None),
             'q': self.request.GET.get('q', ''),
             'titre': 'Décès',
-            'url_create': 'parcours_web:deces_create',
-            'url_update': 'parcours_web:deces_update',
-            'url_delete': 'parcours_web:deces_delete',
-            'url_detail': 'parcours_web:deces_detail',
-            'url_import': 'parcours_web:deces_import',
-            'url_export': 'parcours_web:deces_export',
+            'url_create': 'hospitalisation_web:deces_create',
+            'url_update': 'hospitalisation_web:deces_update',
+            'url_delete': 'hospitalisation_web:deces_delete',
+            'url_detail': 'hospitalisation_web:deces_detail',
+            'url_import': 'hospitalisation_web:deces_import',
+            'url_export': 'hospitalisation_web:deces_export',
             'breadcrumb': [
-                ('Parcours', reverse('parcours_web:accueil')),
+                ('Parcours', reverse('hospitalisation_web:accueil')),
                 ('Décès', None),
             ],
         })
@@ -272,7 +272,7 @@ class DecesListView(LoginRequiredMixin, ListView):
 class DecesCreateView(LoginRequiredMixin, CreateView):
     model = Deces
     form_class = DecesForm
-    template_name = 'parcours/deces_form.html'
+    template_name = 'hospitalisation/deces_form.html'
 
     def get_initial(self):
         initial = super().get_initial()
@@ -284,32 +284,32 @@ class DecesCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         messages.success(self.request, 'Décès enregistré.')
-        return reverse('parcours_web:deces_detail', kwargs={'pk': self.object.pk})
+        return reverse('hospitalisation_web:deces_detail', kwargs={'pk': self.object.pk})
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx['titre'] = 'Nouveau décès'
-        ctx['url_retour'] = reverse('parcours_web:deces_liste')
+        ctx['url_retour'] = reverse('hospitalisation_web:deces_liste')
         return ctx
 
 
 class DecesUpdateView(LoginRequiredMixin, UpdateView):
     model = Deces
     form_class = DecesForm
-    template_name = 'parcours/deces_form.html'
+    template_name = 'hospitalisation/deces_form.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Décès modifié.')
-        return reverse('parcours_web:deces_detail', kwargs={'pk': self.object.pk})
+        return reverse('hospitalisation_web:deces_detail', kwargs={'pk': self.object.pk})
 
 
 class DecesDeleteView(LoginRequiredMixin, DeleteView):
     model = Deces
-    template_name = 'parcours/confirm_delete.html'
+    template_name = 'hospitalisation/confirm_delete.html'
 
     def get_success_url(self):
         messages.success(self.request, 'Décès supprimé.')
-        return reverse_lazy('parcours_web:deces_liste')
+        return reverse_lazy('hospitalisation_web:deces_liste')
 
     def form_valid(self, form):
         self.object.delete()
@@ -318,12 +318,12 @@ class DecesDeleteView(LoginRequiredMixin, DeleteView):
 
 class DecesDetailView(LoginRequiredMixin, DetailView):
     model = Deces
-    template_name = 'parcours/deces_detail.html'
+    template_name = 'hospitalisation/deces_detail.html'
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
         ctx['titre'] = f"Décès — {self.object.patient.nom_complet}"
-        ctx['url_retour'] = reverse('parcours_web:deces_liste')
+        ctx['url_retour'] = reverse('hospitalisation_web:deces_liste')
         return ctx
 
 
@@ -334,7 +334,7 @@ class DecesDetailView(LoginRequiredMixin, DetailView):
 class MouvementPatientCreateView(LoginRequiredMixin, CreateView):
     model = MouvementPatient
     form_class = MouvementPatientForm
-    template_name = 'parcours/mouvement_form.html'
+    template_name = 'hospitalisation/mouvement_form.html'
 
     def get_initial(self):
         initial = super().get_initial()
@@ -348,7 +348,7 @@ class MouvementPatientCreateView(LoginRequiredMixin, CreateView):
 
     def get_success_url(self):
         messages.success(self.request, 'Mouvement enregistré.')
-        return reverse('parcours_web:hospitalisation_detail',
+        return reverse('hospitalisation_web:hospitalisation_detail',
                        kwargs={'pk': self.object.hospitalisation.pk})
 
 
@@ -385,13 +385,13 @@ def _vue_import(request, *, modele, form_class, titre, url_liste_name,
                             request,
                             f'{rapport.nb_valides} importée(s), {rapport.nb_invalides} en erreur.',
                         )
-                return render(request, 'parcours/import.html',
+                return render(request, 'hospitalisation/import.html',
                               {**ctx_commun, 'form': form, 'rapport': rapport})
             except Exception as e:
                 messages.error(request, f'Erreur lors de la lecture du fichier : {e}')
     else:
         form = ImportFileForm()
-    return render(request, 'parcours/import.html', {**ctx_commun, 'form': form})
+    return render(request, 'hospitalisation/import.html', {**ctx_commun, 'form': form})
 
 
 def _vue_export(request, *, modele, modele_label, prefixe, url_liste_name):
@@ -420,7 +420,7 @@ def _vue_export(request, *, modele, modele_label, prefixe, url_liste_name):
             return resp
     else:
         form = ExportForm()
-    return render(request, 'parcours/export.html', {
+    return render(request, 'hospitalisation/export.html', {
         'form': form,
         'titre': f'Exporter — {modele._meta.verbose_name_plural}',
         'url_retour': url_liste_name,
@@ -435,7 +435,7 @@ def _vue_export(request, *, modele, modele_label, prefixe, url_liste_name):
 def hospitalisation_import(request):
     return _vue_import(
         request, modele=Hospitalisation, form_class=HospitalisationImportForm,
-        titre='Hospitalisations', url_liste_name='parcours_web:hospitalisation_liste',
+        titre='Hospitalisations', url_liste_name='hospitalisation_web:hospitalisation_liste',
         modele_label='Hospitalisation', config_fk=FK_CONFIG['Hospitalisation'],
     )
 
@@ -444,14 +444,14 @@ def hospitalisation_import(request):
 def hospitalisation_export(request):
     return _vue_export(request, modele=Hospitalisation, modele_label='Hospitalisation',
                        prefixe='hospitalisations',
-                       url_liste_name='parcours_web:hospitalisation_liste')
+                       url_liste_name='hospitalisation_web:hospitalisation_liste')
 
 
 @login_required
 def deces_import(request):
     return _vue_import(
         request, modele=Deces, form_class=DecesImportForm,
-        titre='Décès', url_liste_name='parcours_web:deces_liste',
+        titre='Décès', url_liste_name='hospitalisation_web:deces_liste',
         modele_label='Deces', config_fk=FK_CONFIG['Deces'],
     )
 
@@ -459,6 +459,6 @@ def deces_import(request):
 @login_required
 def deces_export(request):
     return _vue_export(request, modele=Deces, modele_label='Deces',
-                       prefixe='deces', url_liste_name='parcours_web:deces_liste')
+                       prefixe='deces', url_liste_name='hospitalisation_web:deces_liste')
 
 

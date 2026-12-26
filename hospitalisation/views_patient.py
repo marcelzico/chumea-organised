@@ -28,7 +28,7 @@ from .models import (
     Deces, Hospitalisation, Sortie,
 )
 
-from observations.services import creer_template_evolution_depuis_gabarit
+from gabarit_observations.services import creer_template_evolution_depuis_gabarit
 
 # ╔════════════════════════════════════════════════════════════╗
 # ║  UTILITAIRES — contrôle d'appartenance au patient           ║

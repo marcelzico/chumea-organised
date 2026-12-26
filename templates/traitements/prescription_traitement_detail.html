@@ -5,7 +5,7 @@
   <h1 class="h3 mb-0">Prescription v{{ object.version }} — {{ object.patient.nom_complet }}</h1>
   <div class="d-flex gap-2">
     <a href="{{ url_retour }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Retour</a>
-    <a href="{% url 'actes_web:pt_update' object.pk %}" class="btn btn-primary"><i class="bi bi-pencil me-1"></i>Modifier</a>
+    <a href="{% url 'traitements_web:pt_update' object.pk %}" class="btn btn-primary"><i class="bi bi-pencil me-1"></i>Modifier</a>
   </div>
 </div>
 
@@ -44,7 +44,7 @@
             <td>{% if item.symptomatique %}<i class="bi bi-check-circle-fill text-success"></i>{% endif %}</td>
             <td>{% if item.etiologique %}<i class="bi bi-check-circle-fill text-success"></i>{% endif %}</td>
             <td class="text-end">
-              <a href="{% url 'actes_web:suivi_liste' %}?item={{ item.pk }}" class="btn btn-sm btn-outline-primary">
+              <a href="{% url 'traitements_web:suivi_liste' %}?item={{ item.pk }}" class="btn btn-sm btn-outline-primary">
                 <i class="bi bi-calendar-check"></i> Suivis
               </a>
             </td>

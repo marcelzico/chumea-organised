@@ -5,7 +5,7 @@
   <h1 class="h3 mb-0">{{ object.nom }}</h1>
   <div class="d-flex gap-2">
     <a href="{{ url_retour }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Retour</a>
-    <a href="{% url 'actes_web:protocole_update' object.pk %}" class="btn btn-primary"><i class="bi bi-pencil me-1"></i>Modifier</a>
+    <a href="{% url 'traitements_web:protocole_update' object.pk %}" class="btn btn-primary"><i class="bi bi-pencil me-1"></i>Modifier</a>
   </div>
 </div>
 
